@@ -57,7 +57,7 @@ LESSONS = [
         "Recognise integers, floats, strings and Boolean values.",
         'print(3)\nprint(1.5)\nprint("Ready")\nprint(True)',
         'Which value is an integer and which is a float? Predict what happens if you put quotes around 1.5.',
-        "3 is an integer and 1.5 is a float. Quoted "1.5" looks the same when printed, but Python stores it as text.",
+        "3 is an integer and 1.5 is a float. Putting quotes around 1.5 makes it look the same when printed, but Python stores it as text.",
         "Give message a string, attempts an integer and enabled a Boolean. Set wait_seconds to the float 0.75. Keep the print lines to display the types and the wait time.",
         'message = 0\nattempts = "3"\nwait_seconds = "0.75"\nenabled = "True"\n\nprint(type(message))\nprint(type(attempts))\nprint(type(wait_seconds))\nprint(type(enabled))\nprint(wait_seconds)',
         'message = "Ready"\nattempts = 3\nwait_seconds = 0.75\nenabled = True\n\nprint(type(message))\nprint(type(attempts))\nprint(type(wait_seconds))\nprint(type(enabled))\nprint(wait_seconds)',
