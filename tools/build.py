@@ -16,7 +16,7 @@ def page(title, content, prefix="", interactive=False):
     footer_scripts = (
         '<script defer src="../assets/vendor/codemirror.js"></script>'
         '<script defer src="../assets/vendor/python.js"></script>'
-        '<script defer src="../assets/practice.js?v=progression-1"></script>'
+        '<script defer src="../assets/practice.js?v=explicit-float-1"></script>'
         if interactive else ""
     )
     return f"""<!doctype html>

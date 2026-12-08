@@ -11,7 +11,7 @@
 <main class="wrap">
 <nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="variables.html">Lesson 2</a> · Lesson 3</nav>
 <h1>Data types</h1>
-<p><strong>Learning objective.</strong> Recognise integers, decimal numbers, strings and Boolean values.</p>
+<p><strong>Learning objective.</strong> Recognise integers, floats, strings and Boolean values.</p>
 <h2>Read the same program in two forms</h2>
 <div class="comparison">
 <figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/data-types.png" alt="Print an integer, a decimal, a string and a Boolean."></figure>
@@ -28,41 +28,42 @@ print(True)
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
 </div>
-<p>Python calls a whole number int, a decimal number float, text str, and a true-or-false value bool. The built-in type tool reports the type of a value.</p>
+<p>In the example, 3 is an int and 1.5 is a float. A number written with a decimal point, such as 3.0, is a float even if its fractional part is zero. Python calls text str and a true-or-false value bool. Use type() to inspect a value.</p>
 <h2>Predict the output</h2>
-<p>What changes when you print &quot;3&quot; instead of 3? Can you tell from the output alone?</p>
-<details><summary>Check the prediction</summary><p>Both look like 3 in the output. Quotes make the value text, even when the text looks like a number.</p></details>
+<p>Which value is an integer and which is a float? Predict what happens if you put quotes around 1.5.</p>
+<details><summary>Check the prediction</summary><p>3 is an integer and 1.5 is a float. Putting quotes around 1.5 makes it look the same when printed, but Python stores it as text.</p></details>
 <h2>Guided task</h2>
-<p>Give message a string, attempts an integer, wait_seconds a decimal number and enabled a Boolean. Keep the print lines. They show what kind of value Python stored.</p>
+<p>Give message a string, attempts an integer and enabled a Boolean. Set wait_seconds to the float 0.75. Keep the print lines to display the types and the wait time.</p>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
 message = 0
 attempts = &quot;3&quot;
-wait_seconds = &quot;1.5&quot;
+wait_seconds = &quot;0.75&quot;
 enabled = &quot;True&quot;
 
 print(type(message))
 print(type(attempts))
 print(type(wait_seconds))
 print(type(enabled))
+print(wait_seconds)
 </textarea>
 <div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="data-types">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Only text needs quotes. True starts with a capital T. type() is a built-in tool that tells you the kind of value, such as str for text or float for a decimal number. You can leave the four print lines as they are.</p></details>
+<details><summary>Show a hint</summary><p>Only text needs quotes. Remove the quotes around 0.75 so Python reads it as a float. True starts with a capital T. The type of wait_seconds should be float.</p></details>
 
 <h2>Apply it to your project</h2>
 <p>Use numbers for counts, text for messages, and True or False for whether the model is ready.</p>
 
 <h2>Optional extension</h2>
-<p>Try changing attempts from 3 to &quot;3&quot; again. Run the program and read the type label.</p>
+<p>After your code passes, try a wait time of 1, then 1.0. Run both versions and compare their type labels.</p>
 <h2>Reflection</h2>
 <p>Why might two values that look the same in the output still be different in Python?</p>
 <nav aria-label="Continue to the next lesson"><a href="operators.html">Next lesson · Operators and expressions</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=explicit-float-1"></script>
 </body>
 </html>

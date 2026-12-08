@@ -27,7 +27,7 @@ const COURSE_CHECKS = {
     ]
   },
   "data-types": {
-    "solution": "message = \"Ready\"\nattempts = 3\nwait_seconds = 1.5\nenabled = True\n\nprint(type(message))\nprint(type(attempts))\nprint(type(wait_seconds))\nprint(type(enabled))\n",
+    "solution": "message = \"Ready\"\nattempts = 3\nwait_seconds = 0.75\nenabled = True\n\nprint(type(message))\nprint(type(attempts))\nprint(type(wait_seconds))\nprint(type(enabled))\nprint(wait_seconds)\n",
     "cases": [
       [
         "Four data types",
