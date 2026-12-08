@@ -24,6 +24,7 @@ except ValueError:
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+<p>int attempts to convert input to a whole number. try runs code that might raise an error. except catches a named kind of error and gives the program another path.</p>
 <h2>Predict the output</h2>
 <p>If the input changes to &#x27;12&#x27;, which branch runs?</p>
 <details><summary>Check the prediction</summary><p>int succeeds and prints 12. The except block only runs after ValueError.</p></details>
@@ -39,7 +40,7 @@ def parse_quantity(text):
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Invalid strings raise ValueError and None raises TypeError. Catch only the expected exceptions.</p></details>
+<details><summary>Show a hint</summary><p>Invalid strings raise ValueError and None, Python’s missing-value marker, raises TypeError here. Write except (ValueError, TypeError): to handle both in the same block.</p></details>
 
 <h2>Apply it to your project</h2>
 <p>Keep an application running when an optional field has unexpected data.</p>
@@ -51,6 +52,6 @@ def parse_quantity(text):
 <nav aria-label="Continue to the next lesson"><a href="prompts.html">Next lesson · Building a model prompt</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

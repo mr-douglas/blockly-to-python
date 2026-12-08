@@ -28,33 +28,34 @@ award_coin()
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
 </div>
+<p>The def line names a function. Its indented body runs only when the function is called with parentheses. In the task, return sends text back to the caller so another part of the program can use it.</p>
 <h2>Predict the output</h2>
 <p>When does the line inside award_coin run? What happens if the final line is removed?</p>
 <details><summary>Check the prediction</summary><p>The print statement runs when the function is called. The task below uses return to give a value back to the caller.</p></details>
 <h2>Guided task</h2>
-<p>Write reply_for(question). Trim the text. Return Ask a question if it is blank. Otherwise return Question: followed by a space and the trimmed text.</p>
+<p>Define a function named ready_message with empty parentheses. Inside it, return the string Ready to help. The checker calls your function and reads the returned value.</p>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
-def reply_for(question):
-    pass
+def ready_message():
+    print(&quot;Ready to help&quot;)
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="functions" data-example="reply_for(&#x27;What is AI?&#x27;)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="functions" data-example="ready_message()">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Store the stripped question and use return in both paths.</p></details>
+<details><summary>Show a hint</summary><p>Keep the def line and its colon. Change the indented print line to return the string. return hands a value back to whoever called the function.</p></details>
 
 <h2>Apply it to your project</h2>
-<p>Make a separate function for preparing input before the model call.</p>
+<p>Give a repeated step in your application a name so you can call it from more than one place.</p>
 
 <h2>Optional extension</h2>
-<p>Add a second function that calls reply_for and prints its returned text.</p>
+<p>Try print(ready_message()) in the example editor after defining the function. Describe what the function does and what print does.</p>
 <h2>Reflection</h2>
-<p>Why is a return value easier to test than a print statement?</p>
+<p>If the function prints the right words but returns nothing, what will another part of the program receive?</p>
 <nav aria-label="Continue to the next lesson"><a href="parameters-and-tests.html">Next lesson · Parameters and test cases</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

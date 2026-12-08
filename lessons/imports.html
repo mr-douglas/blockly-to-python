@@ -22,8 +22,9 @@ print(math.ceil(17 / 5))
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+<p>A library groups reusable code. import math makes the math library available. The dot in math.ceil selects the function named ceil from that library, and / divides.</p>
 <h2>Predict the output</h2>
-<p>Why would floor give the wrong number of batches for 17 items?</p>
+<p>17 items go into batches of five. Why do you need to round 17 / 5 up?</p>
 <details><summary>Check the prediction</summary><p>17 divided by 5 is 3.4. Four batches are needed, so use ceil.</p></details>
 <h2>Guided task</h2>
 <p>Import math. Complete batch_count to return the number of batches needed for items with capacity size. Return -1 for a negative item count or a non-positive size.</p>
@@ -37,7 +38,7 @@ def batch_count(items, size):
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Import math above the function. Guard against division by zero first.</p></details>
+<details><summary>Show a hint</summary><p>Import math above the function. math.ceil rounds a number up to the next whole number, including the same number if it is already whole. Test size before dividing.</p></details>
 
 <h2>Apply it to your project</h2>
 <p>Batch a folder of documents before sending them through a small local model.</p>
@@ -49,6 +50,6 @@ def batch_count(items, size):
 <nav aria-label="Continue to the next lesson"><a href="errors.html">Next lesson · Handling errors</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

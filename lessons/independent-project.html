@@ -24,6 +24,7 @@ print(recorded(&quot;What could I join?&quot;))
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+<p>In the downloadable example, start by changing the catalogue and testing guide(). Treat the Ollama request and command-line setup as supplied code while you practise your own checks.</p>
 <h2>Predict the output</h2>
 <p>Which parts of a club guide could you test before the model is installed?</p>
 <details><summary>Check the prediction</summary><p>Input checking, catalogue selection, fallback messages and presentation can all be tested with recorded responses.</p></details>
@@ -39,7 +40,7 @@ def should_query(question, matches):
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Use isinstance before accessing values. Use bool to ensure the result is a Boolean.</p></details>
+<details><summary>Show a hint</summary><p>Check types before applying operations. Compare the stripped question with an empty string and the matches with an empty list.</p></details>
 
 <h2>Apply it to your project</h2>
 <p>Submit readable Python, a short description, a sample run, and tests for a typical input, a boundary, and a failure. Explain what the model does and what your Python checks.</p>
@@ -51,6 +52,6 @@ def should_query(question, matches):
 <nav aria-label="Continue to the next lesson"><a href="../index.html">Back to course contents</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <main class="wrap">
 <nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="condition-controlled-loops.html">Lesson 8</a> · Lesson 9</nav>
 <h1>Strings and user-facing text</h1>
-<p><strong>Learning objective.</strong> Normalise user input using strip, lower and string concatenation.</p>
+<p><strong>Learning objective.</strong> Normalise text with strip and lower, then join strings with +.</p>
 <h2>Read the Python example</h2><section class="panel"><div class="practice-controls">
 <label for="example">Example code</label>
 <textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
@@ -22,33 +22,35 @@ print(&quot;Hello, &quot; + name.strip().lower())
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+
 <h2>Predict the output</h2>
 <p>Which operation changes the spaces and which changes the case?</p>
-<details><summary>Check the prediction</summary><p>strip removes leading and trailing spaces. lower changes letters to lowercase.</p></details>
+<details><summary>Check the prediction</summary><p>strip removes leading and trailing spaces. lower changes letters to lowercase. Both are methods, operations written after a dot on a value.</p></details>
 <h2>Guided task</h2>
-<p>Return Topic: followed by a space and the trimmed, lowercase topic. Return No topic for blank input.</p>
+<p>Clean the given topic text by trimming it and making it lowercase. Print Topic: followed by a space and the cleaned text. Print No topic for blank input.</p>
+<p><strong>Example input.</strong> Run code supplies this example. Check my code also tries the other cases.</p><pre class="sample-input"><code>topic = &#x27;  SPACE Travel &#x27;</code></pre>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
-def topic_message(text):
-    return &#x27;Topic: &#x27; + text
+cleaned = topic
+print(&quot;Topic: &quot; + cleaned)
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="strings" data-example="topic_message(&#x27;  SPACE Travel &#x27;)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="strings">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Assign the cleaned text to a variable and test it before concatenating.</p></details>
+<details><summary>Show a hint</summary><p>Store the result of both methods in cleaned. Compare it with the empty string before you join it to the label.</p></details>
 
 <h2>Apply it to your project</h2>
 <p>Normalise a form input before adding it to a prompt.</p>
 
 <h2>Optional extension</h2>
-<p>Preserve the original capitalisation in the message but use lowercase for matching.</p>
+<p>Preserve the capitalisation in the message by removing the lower() call.</p>
 <h2>Reflection</h2>
-<p>Do string methods change the original string, or return a new one?</p>
+<p>Does strip change the original value of topic or return new text?</p>
 <nav aria-label="Continue to the next lesson"><a href="lists.html">Next lesson · Lists and shortlists</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>
