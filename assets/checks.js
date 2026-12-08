@@ -18,23 +18,11 @@ const COURSE_CHECKS = {
     ]
   },
   "variables": {
-    "solution": "def requests_left(total, used):\n    if total < 0 or used < 0:\n        return -1\n    remaining = total - used\n    return max(0, remaining)\n",
+    "solution": "requests_left = 8\nprint(requests_left)\nrequests_left = requests_left - 3\nprint(requests_left)\n",
     "cases": [
       [
-        "Typical",
-        "requests_left(8, 3)"
-      ],
-      [
-        "Boundary",
-        "requests_left(4, 4)"
-      ],
-      [
-        "Over limit",
-        "requests_left(4, 7)"
-      ],
-      [
-        "Invalid",
-        "requests_left(4, -1)"
+        "Before and after",
+        null
       ]
     ]
   },
