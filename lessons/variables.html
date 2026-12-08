@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · Variables and application state</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="blocks-to-python.html">Lesson 1</a> · Lesson 2</nav>
+<h1>Variables and application state</h1>
+<p><strong>Learning objective.</strong> Create and update a named value that an application needs to remember.</p>
+<h2>Read the same program in two forms</h2>
+<div class="comparison">
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/variables.png" alt="Set score to 0, then print score."></figure>
+<section class="panel"><h3>Python</h3><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+score = 0
+print(score)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+</div>
+<h2>Predict the output</h2>
+<p>If you insert score += 3 before print, what changes?</p>
+<details><summary>Check the prediction</summary><p>The program prints 3. The update reads the old score and adds 3.</p></details>
+<h2>Guided task</h2>
+<p>Complete requests_left(total, used). Return the remaining requests, or 0 if used exceeds total. Return -1 if either input is negative.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def requests_left(total, used):
+    remaining = total
+    return remaining
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="variables" data-example="requests_left(8, 3)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Use subtraction. The max function can stop the result going below zero.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Track how many messages are left in a local-model session.</p>
+
+<h2>Optional extension</h2>
+<p>Also display the starting budget beside the remaining budget.</p>
+<h2>Reflection</h2>
+<p>How does changing a variable differ from printing it?</p>
+<nav aria-label="Continue to the next lesson"><a href="data-types.html">Next lesson · Data types</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

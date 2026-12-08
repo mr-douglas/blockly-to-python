@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 15 · Importing a library</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="parameters-and-tests.html">Lesson 14</a> · Lesson 15</nav>
+<h1>Importing a library</h1>
+<p><strong>Learning objective.</strong> Import and use a standard Python library to solve one part of a problem.</p>
+<h2>Read the Python example</h2><section class="panel"><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+import math
+print(math.ceil(17 / 5))
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<h2>Predict the output</h2>
+<p>Why would floor give the wrong number of batches for 17 items?</p>
+<details><summary>Check the prediction</summary><p>17 divided by 5 is 3.4. Four batches are needed, so use ceil.</p></details>
+<h2>Guided task</h2>
+<p>Import math. Complete batch_count to return the number of batches needed for items with capacity size. Return -1 for a negative item count or a non-positive size.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def batch_count(items, size):
+    return 0
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="imports" data-example="batch_count(17, 5)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Import math above the function. Guard against division by zero first.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Batch a folder of documents before sending them through a small local model.</p>
+
+<h2>Optional extension</h2>
+<p>Calculate the length of the final batch as well.</p>
+<h2>Reflection</h2>
+<p>What does the math prefix tell you about ceil?</p>
+<nav aria-label="Continue to the next lesson"><a href="errors.html">Next lesson · Handling errors</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 · Count-controlled loops</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="boolean-logic.html">Lesson 6</a> · Lesson 7</nav>
+<h1>Count-controlled loops</h1>
+<p><strong>Learning objective.</strong> Use for and range to repeat an action a set number of times.</p>
+<h2>Read the same program in two forms</h2>
+<div class="comparison">
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/loops.png" alt="Repeat three times and print Spawn a coin! each time."></figure>
+<section class="panel"><h3>Python</h3><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+for number in range(3):
+    print(&quot;Spawn a coin!&quot;)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+</div>
+<h2>Predict the output</h2>
+<p>How many lines print? Is the stop value 3 included in range(3)?</p>
+<details><summary>Check the prediction</summary><p>Three lines print. range(3) supplies 0, 1 and 2. The stop value is excluded.</p></details>
+<h2>Guided task</h2>
+<p>Return a list of labels starting at Draft 1 and ending at Draft n. Return an empty list when n is zero or negative.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def draft_labels(n):
+    labels = []
+    return labels
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="count-controlled-loops" data-example="draft_labels(3)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Use range(1, n + 1). Convert the number to text with str().</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Give each draft in a batch a visible label.</p>
+
+<h2>Optional extension</h2>
+<p>Try adding the batch name to every label.</p>
+<h2>Reflection</h2>
+<p>Why do you need n + 1 in this range?</p>
+<nav aria-label="Continue to the next lesson"><a href="condition-controlled-loops.html">Next lesson · Condition-controlled loops</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>
