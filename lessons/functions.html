@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13 · Functions and reusable behaviour</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="dictionaries.html">Lesson 12</a> · Lesson 13</nav>
+<h1>Functions and reusable behaviour</h1>
+<p><strong>Learning objective.</strong> Give an operation a name, call it and use the value it returns.</p>
+<h2>Read the same program in two forms</h2>
+<div class="comparison">
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/functions.png" alt="Define award_coin to print +1 coin!, then call award_coin."></figure>
+<section class="panel"><h3>Python</h3><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+def award_coin():
+    print(&quot;+1 coin!&quot;)
+
+award_coin()
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+</div>
+<h2>Predict the output</h2>
+<p>When does the line inside award_coin run? What happens if the final line is removed?</p>
+<details><summary>Check the prediction</summary><p>The print statement runs when the function is called. The task below uses return to give a value back to the caller.</p></details>
+<h2>Guided task</h2>
+<p>Write reply_for(question). Trim the text. Return Ask a question if it is blank. Otherwise return Question: followed by a space and the trimmed text.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def reply_for(question):
+    pass
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="functions" data-example="reply_for(&#x27;What is AI?&#x27;)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Store the stripped question and use return in both paths.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Make a separate function for preparing input before the model call.</p>
+
+<h2>Optional extension</h2>
+<p>Add a second function that calls reply_for and prints its returned text.</p>
+<h2>Reflection</h2>
+<p>Why is a return value easier to test than a print statement?</p>
+<nav aria-label="Continue to the next lesson"><a href="parameters-and-tests.html">Next lesson · Parameters and test cases</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

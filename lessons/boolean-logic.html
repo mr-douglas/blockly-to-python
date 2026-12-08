@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 · Boolean logic</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="selection.html">Lesson 5</a> · Lesson 6</nav>
+<h1>Boolean logic</h1>
+<p><strong>Learning objective.</strong> Combine conditions with and, or and not.</p>
+<h2>Read the same program in two forms</h2>
+<div class="comparison">
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/boolean-logic.png" alt="Print true and false using a Blockly Boolean expression."></figure>
+<section class="panel"><h3>Python</h3><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+print(True and False)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+</div>
+<h2>Predict the output</h2>
+<p>What changes if you replace and with or?</p>
+<details><summary>Check the prediction</summary><p>and is False here because both sides must be true. or gives True.</p></details>
+<h2>Guided task</h2>
+<p>Return True only when there is consent, an allowance above zero, and no personal data in the sample. Return False otherwise.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def can_send(consent, allowance, has_personal_data):
+    return consent
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="boolean-logic" data-example="can_send(True, 3, False)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>All three conditions must hold. Use not to reverse the personal-data flag.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Check the conditions in application code before requesting an AI response.</p>
+
+<h2>Optional extension</h2>
+<p>Return a message explaining why the request was refused.</p>
+<h2>Reflection</h2>
+<p>Why would or permit requests you meant to stop?</p>
+<nav aria-label="Continue to the next lesson"><a href="count-controlled-loops.html">Next lesson · Count-controlled loops</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12 · Dictionaries and structured data</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="iterating-lists.html">Lesson 11</a> · Lesson 12</nav>
+<h1>Dictionaries and structured data</h1>
+<p><strong>Learning objective.</strong> Read named fields from a record and supply a default for missing data.</p>
+<h2>Read the Python example</h2><section class="panel"><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+result = {&quot;label&quot;: &quot;music&quot;, &quot;score&quot;: 0.8}
+print(result[&quot;label&quot;])
+print(result.get(&quot;source&quot;, &quot;unknown&quot;))
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<h2>Predict the output</h2>
+<p>What is printed for source? What would result[&#x27;source&#x27;] do instead?</p>
+<details><summary>Check the prediction</summary><p>get returns the supplied default. Square brackets would raise KeyError for a missing key.</p></details>
+<h2>Guided task</h2>
+<p>Return a model record’s non-blank string label with surrounding spaces removed. Return Unknown if the label is missing, blank or the wrong type. The record is a dictionary.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def display_label(record):
+    return record[&#x27;label&#x27;]
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="dictionaries" data-example="display_label({&#x27;label&#x27;: &#x27; music &#x27;})">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Read the field with get and check its type before using a string method.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Show a result card even when a model leaves a field out.</p>
+
+<h2>Optional extension</h2>
+<p>Display a confidence field only if it is a number.</p>
+<h2>Reflection</h2>
+<p>When would you prefer brackets over get?</p>
+<nav aria-label="Continue to the next lesson"><a href="functions.html">Next lesson · Functions and reusable behaviour</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

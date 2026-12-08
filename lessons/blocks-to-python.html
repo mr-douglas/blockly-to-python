@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · From blocks to Python</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · Lesson 1</nav>
+<h1>From blocks to Python</h1>
+<p><strong>Learning objective.</strong> Read, run and change your first Python statements.</p>
+<h2>Read the same program in two forms</h2>
+<div class="comparison">
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/blocks-to-gdscript.png" alt="Two connected Blockly print blocks display Ready and then Go!"></figure>
+<section class="panel"><h3>Python</h3><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+print(&quot;Ready&quot;)
+print(&quot;Go!&quot;)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+</div>
+<h2>Predict the output</h2>
+<p>What will print first? What changes when you move the second line above the first?</p>
+<details><summary>Check the prediction</summary><p>It prints Ready and then Go! Moving a print statement changes the order.</p></details>
+<h2>Guided task</h2>
+<p>Change the two print statements so they display Hello, Python! and then 7 on separate lines.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+print(&quot;Ready&quot;)
+print(2 + 3)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="blocks-to-python">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Keep quotes around the message. The second line should evaluate to 7.</p></details>
+<h2>Debugging task</h2><p>Find the missing closing parenthesis. The repaired program prints Ready and 5.</p>
+<section class="panel"><div class="practice-controls">
+<label for="debug">Debugging code</label>
+<textarea id="debug" spellcheck="false" autocapitalize="off" autocomplete="off">
+print(&quot;Ready&quot;
+print(5)</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="blocks-to-python-debug">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<h2>Apply it to your project</h2>
+<p>Print a start message when your AI application opens.</p>
+
+<h2>Optional extension</h2>
+<p>Print a third line that tells users what to enter.</p>
+<h2>Reflection</h2>
+<p>What does print do with text between quotation marks?</p>
+<nav aria-label="Continue to the next lesson"><a href="variables.html">Next lesson · Variables and application state</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 · Selection</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="operators.html">Lesson 4</a> · Lesson 5</nav>
+<h1>Selection</h1>
+<p><strong>Learning objective.</strong> Choose a branch with if, elif and else.</p>
+<h2>Read the same program in two forms</h2>
+<div class="comparison">
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/if-else.png" alt="If score is at least 10, print You win! Otherwise print Keep collecting!"></figure>
+<section class="panel"><h3>Python</h3><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+score = 10
+if score &gt;= 10:
+    print(&quot;You win!&quot;)
+else:
+    print(&quot;Keep collecting!&quot;)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+</div>
+<h2>Predict the output</h2>
+<p>Which branch runs at exactly 10? What changes if the condition is score &gt; 10?</p>
+<details><summary>Check the prediction</summary><p>With &gt;= the first branch runs at 10. With &gt;, 10 goes to the else branch.</p></details>
+<h2>Guided task</h2>
+<p>Return invalid for a score outside 0–100, accept for 80 or above, and review otherwise.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def route_score(score):
+    if score &gt;= 80:
+        return &#x27;accept&#x27;
+    return &#x27;review&#x27;
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="selection" data-example="route_score(94)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Check invalid scores first. A score of 101 would also pass the acceptance check.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Show an uncertain classification to a person for review.</p>
+
+<h2>Optional extension</h2>
+<p>Split review into two categories using another threshold.</p>
+<h2>Reflection</h2>
+<p>Why does the order of these checks matter?</p>
+<nav aria-label="Continue to the next lesson"><a href="boolean-logic.html">Next lesson · Boolean logic</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

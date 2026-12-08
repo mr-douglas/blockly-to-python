@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 · Data types</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="variables.html">Lesson 2</a> · Lesson 3</nav>
+<h1>Data types</h1>
+<p><strong>Learning objective.</strong> Recognise integers, decimals, strings and Boolean values.</p>
+<h2>Read the same program in two forms</h2>
+<div class="comparison">
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/data-types.png" alt="Print the number 3, the decimal 1.5, the text Ready, and the Boolean true."></figure>
+<section class="panel"><h3>Python</h3><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+print(3)
+print(1.5)
+print(&quot;Ready&quot;)
+print(True)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+</div>
+<h2>Predict the output</h2>
+<p>Would 3 and &quot;3&quot; behave the same when you add 1?</p>
+<details><summary>Check the prediction</summary><p>No. 3 is an integer. Convert text with int before using it in arithmetic.</p></details>
+<h2>Guided task</h2>
+<p>Return the integer from a string of decimal digits. Ignore surrounding spaces. Return -1 for blank or invalid text, including negative numbers. Inputs are strings.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def read_count(text):
+    clean = text
+    return -1
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="data-types" data-example="read_count(&#x27; 12 &#x27;)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Strip spaces, then check the text is non-empty and each character is a digit from 0 to 9.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Validate a request limit entered in a form.</p>
+
+<h2>Optional extension</h2>
+<p>Add a separate check for a maximum permitted count.</p>
+<h2>Reflection</h2>
+<p>Why is it useful to validate text before converting it?</p>
+<nav aria-label="Continue to the next lesson"><a href="operators.html">Next lesson · Operators and expressions</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

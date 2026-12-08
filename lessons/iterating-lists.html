@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11 · Iterating through lists</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="lists.html">Lesson 10</a> · Lesson 11</nav>
+<h1>Iterating through lists</h1>
+<p><strong>Learning objective.</strong> Combine a loop and selection to process each item in a collection.</p>
+<h2>Read the Python example</h2><section class="panel"><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+words = [&quot; art &quot;, &quot;&quot;, &quot;music&quot;]
+for word in words:
+    if word.strip():
+        print(word.strip())
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<h2>Predict the output</h2>
+<p>Why does this print two lines even though there are three items?</p>
+<details><summary>Check the prediction</summary><p>The empty item has no text after strip, so the condition is false.</p></details>
+<h2>Guided task</h2>
+<p>Return a new list containing the stripped non-blank strings in order. Skip entries that are not strings.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def clean_notes(notes):
+    cleaned = []
+    return cleaned
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="iterating-lists" data-example="clean_notes([&#x27;  hello &#x27;, &#x27;world&#x27;])">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Check that an entry is a string before using strip().</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Clean rows of sample input before starting a batch.</p>
+
+<h2>Optional extension</h2>
+<p>Count how many entries were skipped.</p>
+<h2>Reflection</h2>
+<p>Why is isinstance placed before strip in the condition?</p>
+<nav aria-label="Continue to the next lesson"><a href="dictionaries.html">Next lesson · Dictionaries and structured data</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

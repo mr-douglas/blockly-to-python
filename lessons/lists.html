@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10 · Lists and shortlists</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="strings.html">Lesson 9</a> · Lesson 10</nav>
+<h1>Lists and shortlists</h1>
+<p><strong>Learning objective.</strong> Store several values together and use indexes and slices safely.</p>
+<h2>Read the same program in two forms</h2>
+<div class="comparison">
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/lists.png" alt="Store coin, key and potion in inventory and print the list."></figure>
+<section class="panel"><h3>Python</h3><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+inventory = [&quot;coin&quot;, &quot;key&quot;, &quot;potion&quot;]
+print(inventory)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+</div>
+<h2>Predict the output</h2>
+<p>What does the program print? Change the last line to print(inventory[0]).</p>
+<details><summary>Check the prediction</summary><p>The program prints the whole list. inventory[0] prints coin because indexing starts at zero.</p></details>
+<h2>Guided task</h2>
+<p>Return the first n entries in items without changing the original. Return an empty list if n is zero or negative.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def shortlist(items, n):
+    return items
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="lists" data-example="shortlist([&#x27;art&#x27;, &#x27;robotics&#x27;, &#x27;music&#x27;], 2)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Use a slice with a missing start index. Check the count first.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Send a short list of relevant results to the model.</p>
+
+<h2>Optional extension</h2>
+<p>Add a check that removes duplicates while preserving their original order.</p>
+<h2>Reflection</h2>
+<p>Why is a slice useful when fewer results exist than you requested?</p>
+<nav aria-label="Continue to the next lesson"><a href="iterating-lists.html">Next lesson · Iterating through lists</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 16 · Handling errors</title>
+<link rel="stylesheet" href="../assets/course.css"><link rel="stylesheet" href="../assets/vendor/codemirror.css">
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">Blockly to Python</a></div></header>
+<main class="wrap">
+<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="imports.html">Lesson 15</a> · Lesson 16</nav>
+<h1>Handling errors</h1>
+<p><strong>Learning objective.</strong> Use a specific exception handler when an operation may fail.</p>
+<h2>Read the Python example</h2><section class="panel"><div class="practice-controls">
+<label for="example">Example code</label>
+<textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
+try:
+    print(int(&quot;oops&quot;))
+except ValueError:
+    print(&quot;Enter a whole number&quot;)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<h2>Predict the output</h2>
+<p>If the input changes to &#x27;12&#x27;, which branch runs?</p>
+<details><summary>Check the prediction</summary><p>int succeeds and prints 12. The except block only runs after ValueError.</p></details>
+<h2>Guided task</h2>
+<p>Return an integer parsed from a string. Return 0 for invalid text, blank text or None. Negative integers are allowed.</p>
+<section class="panel"><div class="practice-controls">
+<label for="task">Your Python code</label>
+<textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
+def parse_quantity(text):
+    return int(text)
+</textarea>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="errors" data-example="parse_quantity(&#x27; 14 &#x27;)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<p><strong>Output</strong></p>
+<pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
+</div></section>
+<details><summary>Show a hint</summary><p>Invalid strings raise ValueError and None raises TypeError. Catch only the expected exceptions.</p></details>
+
+<h2>Apply it to your project</h2>
+<p>Keep an application running when an optional field has unexpected data.</p>
+
+<h2>Optional extension</h2>
+<p>Return a separate flag that tells you whether parsing succeeded.</p>
+<h2>Reflection</h2>
+<p>Why should you catch particular exceptions instead of catching everything?</p>
+<nav aria-label="Continue to the next lesson"><a href="prompts.html">Next lesson · Building a model prompt</a></nav>
+</main>
+<footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+</body>
+</html>
