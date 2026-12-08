@@ -19,6 +19,15 @@ vm.runInContext(`
     if (!wrong.every(test => !test.passed)) throw Error("Wrong code passed: " + id);
     results.push(...correct);
   }
+  const selection = await checkPython(
+    'if score < 0:\\n    print("invalid")\\nelif score >= 80:\\n    print("accept")\\nelse:\\n    print("review")',
+    COURSE_CHECKS.selection
+  );
+  if (selection.map(test => test.actual).join(",") !== "accept,accept,review,invalid") {
+    throw Error("Starting values did not reach the student's script");
+  }
+  const fixtureError = await runPython("print(missing)", null, "score = 3");
+  if (!fixtureError.error?.endsWith("on line 1")) throw Error("Fixture changes the reported student line");
   const syntax = await runPython("print(");
   if (!syntax.error) throw Error("Syntax error not reported");
   const loop = await runPython("while True:\\n    pass");

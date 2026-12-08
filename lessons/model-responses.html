@@ -23,6 +23,7 @@ if result.get(&quot;category&quot;) in [&quot;art&quot;, &quot;music&quot;, &quo
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+<p>Check the type before comparing a score. type(score) == int is true only for an integer. Checking category in a list tests whether the category is present.</p>
 <h2>Predict the output</h2>
 <p>What happens if the model returns electronics?</p>
 <details><summary>Check the prediction</summary><p>It is outside the allowed list. The application should use a fallback.</p></details>
@@ -38,7 +39,7 @@ def safe_category(result):
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Check membership and the score type before comparing the number.</p></details>
+<details><summary>Show a hint</summary><p>category in the allowed list checks membership. type(score) == int checks for a whole-number value. Use score &gt;= 80 and score &lt;= 100 after checking the type.</p></details>
 
 <h2>Apply it to your project</h2>
 <p>Use this function to route incoming model answers to a category or to a human.</p>
@@ -50,6 +51,6 @@ def safe_category(result):
 <nav aria-label="Continue to the next lesson"><a href="local-models.html">Next lesson · Calling a local model</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from lessons import LESSONS
+from lessons import LESSONS, TEACHING_NOTES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +16,7 @@ def page(title, content, prefix="", interactive=False):
     footer_scripts = (
         '<script defer src="../assets/vendor/codemirror.js"></script>'
         '<script defer src="../assets/vendor/python.js"></script>'
-        '<script defer src="../assets/practice.js"></script>'
+        '<script defer src="../assets/practice.js?v=progression-1"></script>'
         if interactive else ""
     )
     return f"""<!doctype html>
@@ -92,11 +92,12 @@ for index, entry in enumerate(LESSONS):
 <section class="panel"><h3>Python</h3>{example}</section>
 </div>"""
 
+    note = f"<p>{escape(TEACHING_NOTES[slug])}</p>" if slug in TEACHING_NOTES else ""
     debugging = ""
     if entry["debug"]:
         buggy, instruction = entry["debug"]
         keys = {"blocks-to-python": 'print("Ready")\nprint(5)\n',
-                "condition-controlled-loops": "for number in range(3, 0, -1):\n    print(number)\n"}
+                "condition-controlled-loops": "remaining = 3\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1\n"}
         key = slug + "-debug"
         checks[key] = {"solution": keys[slug], "cases": [("Example", None)]}
         debugging = f"""<h2>Debugging task</h2><p>{escape(instruction)}</p>
@@ -106,17 +107,23 @@ for index, entry in enumerate(LESSONS):
     if slug in ("local-models", "independent-project"):
         local = """<p><a href="../downloads/club_guide.py" download>Download the Club Guide Python example</a> · <a href="../index.html#python-setup">Local model setup</a></p>"""
     checks[slug] = {"solution": entry["solution"], "cases": entry["cases"]}
+    sample = entry["cases"][0]
+    inputs = ""
+    if len(sample) == 3:
+        fixture = sample[2] + (f"\n\n{sample[1]}" if sample[1] else "")
+        inputs = f'<p><strong>Example input.</strong> Run code supplies this example. Check my code also tries the other cases.</p><pre class="sample-input"><code>{escape(fixture)}</code></pre>\n'
 
     content = f"""<nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a>{previous} · Lesson {num}</nav>
 <h1>{escape(entry["title"])}</h1>
 <p><strong>Learning objective.</strong> {escape(entry["goal"])}</p>
 {comparison}
+{note}
 <h2>Predict the output</h2>
 <p>{escape(entry["predict"])}</p>
 <details><summary>Check the prediction</summary><p>{escape(entry["reveal"])}</p></details>
 <h2>Guided task</h2>
 <p>{escape(entry["task"])}</p>
-<section class="panel">{editor("task", "Your Python code", entry["starter"], slug, entry["cases"][0][1])}</section>
+{inputs}<section class="panel">{editor("task", "Your Python code", entry["starter"], slug, entry["cases"][0][1])}</section>
 <details><summary>Show a hint</summary><p>{escape(entry["hint"])}</p></details>
 {debugging}
 <h2>Apply it to your project</h2>

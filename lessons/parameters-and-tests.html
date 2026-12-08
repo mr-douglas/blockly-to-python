@@ -24,6 +24,7 @@ print(fits(&quot;hello&quot;, 5))
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+<p>Parameters are names for the inputs on a def line. Arguments are the actual values in a call. In fits(&#x27;hello&#x27;, 5), the first argument becomes text and the second becomes limit.</p>
 <h2>Predict the output</h2>
 <p>Should a five-character input fit with a limit of five? Predict the result of changing &lt;= to &lt;.</p>
 <details><summary>Check the prediction</summary><p>With &lt;= it fits. With &lt;, the same input is rejected.</p></details>
@@ -39,18 +40,18 @@ def fits(text, limit):
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>At most includes equality. Add a specific test for negative limits.</p></details>
+<details><summary>Show a hint</summary><p>text and limit are parameters, names for the two inputs. len(text) counts characters. At most includes equality, so use &lt;= and check that limit is non-negative.</p></details>
 
 <h2>Apply it to your project</h2>
 <p>Protect the model from excessively long inputs.</p>
 
 <h2>Optional extension</h2>
-<p>Add a second parameter for a minimum permitted length.</p>
+<p>Add a third parameter for a minimum permitted length.</p>
 <h2>Reflection</h2>
 <p>Which case caught the off-by-one bug?</p>
 <nav aria-label="Continue to the next lesson"><a href="imports.html">Next lesson · Importing a library</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

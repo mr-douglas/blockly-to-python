@@ -11,7 +11,7 @@
 <main class="wrap">
 <nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="strings.html">Lesson 9</a> · Lesson 10</nav>
 <h1>Lists and shortlists</h1>
-<p><strong>Learning objective.</strong> Store several values together and use indexes and slices safely.</p>
+<p><strong>Learning objective.</strong> Store several values in a list, then use indexes and slices.</p>
 <h2>Read the same program in two forms</h2>
 <div class="comparison">
 <figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/lists.png" alt="Store coin, key and potion in inventory and print the list."></figure>
@@ -26,33 +26,36 @@ print(inventory)
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
 </div>
+<p>Square brackets enclose a list. A number inside brackets after the list name selects an item. A colon inside those brackets makes a slice, such as inventory[:2] for the first two items.</p>
 <h2>Predict the output</h2>
-<p>What does the program print? Change the last line to print(inventory[0]).</p>
-<details><summary>Check the prediction</summary><p>The program prints the whole list. inventory[0] prints coin because indexing starts at zero.</p></details>
+<p>Predict the output. Then change the last line to print(inventory[0]).</p>
+<details><summary>Check the prediction</summary><p>The example prints the whole list. inventory[0] prints coin because indexing starts at zero.</p></details>
 <h2>Guided task</h2>
-<p>Return the first n entries in items without changing the original. Return an empty list if n is zero or negative.</p>
+<p>Print a list containing the first n entries in items. If n is zero or negative, print an empty list. If there are fewer than n entries, print all the available entries.</p>
+<p><strong>Example input.</strong> Run code supplies this example. Check my code also tries the other cases.</p><pre class="sample-input"><code>items = [&#x27;art&#x27;, &#x27;robotics&#x27;, &#x27;music&#x27;]
+n = 2</code></pre>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
-def shortlist(items, n):
-    return items
+shortlist = items
+print(shortlist)
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="lists" data-example="shortlist([&#x27;art&#x27;, &#x27;robotics&#x27;, &#x27;music&#x27;], 2)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="lists">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Use a slice with a missing start index. Check the count first.</p></details>
+<details><summary>Show a hint</summary><p>items[:n] takes a slice from the start up to, but excluding, index n. A slice can end beyond the list. Use [] for the empty list.</p></details>
 
 <h2>Apply it to your project</h2>
-<p>Send a short list of relevant results to the model.</p>
+<p>Send a shortlist of relevant results to the model.</p>
 
 <h2>Optional extension</h2>
-<p>Add a check that removes duplicates while preserving their original order.</p>
+<p>Try printing items[1:] to see what leaving out the end does.</p>
 <h2>Reflection</h2>
 <p>Why is a slice useful when fewer results exist than you requested?</p>
 <nav aria-label="Continue to the next lesson"><a href="iterating-lists.html">Next lesson · Iterating through lists</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

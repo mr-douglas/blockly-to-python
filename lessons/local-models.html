@@ -18,28 +18,36 @@
 def recorded(prompt):
     return &quot;Practice reply&quot;
 
-print(recorded(&quot;Explain photosynthesis&quot;))
+def ask(question, send):
+    return send(question)
+
+print(ask(&quot;Explain photosynthesis&quot;, recorded))
 </textarea>
 <div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+
 <h2>Predict the output</h2>
-<p>Where could you replace the recorded function with a real model call?</p>
-<details><summary>Check the prediction</summary><p>Pass a different function into the application. The rest of the application can keep the same interface.</p></details>
+<p>Why is recorded written without parentheses in the last line?</p>
+<details><summary>Check the prediction</summary><p>We give ask the function itself. Inside ask, send(question) calls the supplied function. A function that contacts a model can take the place of recorded.</p></details>
 <h2>Guided task</h2>
 <p>Complete ask_model(question, send). Strip the question. Return Ask a question for blank input without calling send. Otherwise call send once with the stripped question. Return its non-blank, trimmed reply, or Model unavailable if it returns blank, returns None, or raises ValueError.</p>
+<p><strong>Example input.</strong> Run code supplies this example. Check my code also tries the other cases.</p><pre class="sample-input"><code>def recorded(question):
+    return &quot; Reply: &quot; + question + &quot; &quot;
+
+ask_model(&#x27;  Hello &#x27;, recorded)</code></pre>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
 def ask_model(question, send):
     return send(question)
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="local-models" data-example="ask_model(&#x27;  Hello &#x27;, lambda question: &#x27; Reply: &#x27; + question + &#x27; &#x27;)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="local-models" data-example="ask_model(&#x27;  Hello &#x27;, recorded)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Check for blank input before calling send. Handle the expected failure, then check the reply.</p></details>
+<details><summary>Show a hint</summary><p>Check for blank input before calling send. Use try and except ValueError around the call. Check type(reply) == str before using strip().</p></details>
 
 <h2>Apply it to your project</h2>
 <p>Run the downloadable Ollama example in desktop Python and compare its recorded and live outputs.</p>
@@ -51,6 +59,6 @@ def ask_model(question, send):
 <nav aria-label="Continue to the next lesson"><a href="independent-project.html">Next lesson · Build and test an AI application</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

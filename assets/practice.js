@@ -1,6 +1,7 @@
 "use strict";
 
-const workerUrl = new URL("worker.js", document.currentScript.src);
+const scriptUrl = new URL(document.currentScript.src);
+const workerUrl = new URL("worker.js" + scriptUrl.search, scriptUrl);
 
 function startRunner(message) {
   return new Promise((resolve, reject) => {
@@ -47,20 +48,18 @@ for (const panel of document.querySelectorAll(".practice-controls")) {
     const source = getSource();
     const checkButton = panel.querySelector("[data-action=check]");
     try {
-      const message = { source };
-      if (button.dataset.check) message.check = button.dataset.check;
-      else if (checkButton?.dataset.example) message.example = checkButton.dataset.example;
+      const message = { source, exercise: checkButton?.dataset.check, check: button.dataset.action === "check" };
       const result = await startRunner(message);
       if (Array.isArray(result)) {
         const passed = result.filter((test) => test.passed).length;
         const lines = result.map((test) => {
-          const input = test.expression ? " · " + test.expression : "";
+          const input = [test.setup, test.expression].filter(Boolean).join("\n");
           const feedback = test.error || (test.passed ? "" : "Expected " + test.expected + ", got " + test.actual);
-          return (test.passed ? "✓ " : "✗ ") + test.label + input + (feedback ? "\n  " + feedback : "");
+          return (test.passed ? "✓ " : "✗ ") + test.label + (input ? "\n  " + input.replaceAll("\n", "\n  ") : "") + (feedback ? "\n  " + feedback : "");
         });
         output.textContent = passed + " / " + result.length + " checks passed\n\n" + lines.join("\n");
       } else {
-        const summary = result.error || (message.example ? "Returned " + result.value : "");
+        const summary = result.error || (checkButton?.dataset.example ? "Returned " + result.value : "");
         output.textContent = [result.output, summary].filter(Boolean).join("\n") || "The program ran without printing anything.";
       }
     } catch (error) {

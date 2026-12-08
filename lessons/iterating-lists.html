@@ -11,47 +11,49 @@
 <main class="wrap">
 <nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="lists.html">Lesson 10</a> · Lesson 11</nav>
 <h1>Iterating through lists</h1>
-<p><strong>Learning objective.</strong> Combine a loop and selection to process each item in a collection.</p>
+<p><strong>Learning objective.</strong> Loop through a list and build a new list from the entries you want.</p>
 <h2>Read the Python example</h2><section class="panel"><div class="practice-controls">
 <label for="example">Example code</label>
 <textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
 words = [&quot; art &quot;, &quot;&quot;, &quot;music&quot;]
 for word in words:
-    if word.strip():
+    if word.strip() != &quot;&quot;:
         print(word.strip())
 </textarea>
 <div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+
 <h2>Predict the output</h2>
 <p>Why does this print two lines even though there are three items?</p>
-<details><summary>Check the prediction</summary><p>The empty item has no text after strip, so the condition is false.</p></details>
+<details><summary>Check the prediction</summary><p>The loop takes one word at a time. The condition is false for the empty string, so that word is skipped.</p></details>
 <h2>Guided task</h2>
-<p>Return a new list containing the stripped non-blank strings in order. Skip entries that are not strings.</p>
+<p>The notes list contains only strings. Print a new list containing every non-blank note, with spaces trimmed, in its original order.</p>
+<p><strong>Example input.</strong> Run code supplies this example. Check my code also tries the other cases.</p><pre class="sample-input"><code>notes = [&#x27;  hello &#x27;, &#x27;world&#x27;]</code></pre>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
-def clean_notes(notes):
-    cleaned = []
-    return cleaned
+cleaned = []
+# Process each note here.
+print(cleaned)
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="iterating-lists" data-example="clean_notes([&#x27;  hello &#x27;, &#x27;world&#x27;])">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="iterating-lists">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Check that an entry is a string before using strip().</p></details>
+<details><summary>Show a hint</summary><p>Use for note in notes to read each item. cleaned.append(text) adds one item to the end of the new list. Keep the final print outside the loop.</p></details>
 
 <h2>Apply it to your project</h2>
-<p>Clean rows of sample input before starting a batch.</p>
+<p>Clean sample text before starting a batch of AI requests.</p>
 
 <h2>Optional extension</h2>
-<p>Count how many entries were skipped.</p>
+<p>Use a second variable to count how many blank entries you skipped.</p>
 <h2>Reflection</h2>
-<p>Why is isinstance placed before strip in the condition?</p>
+<p>What would change if you indented the final print inside the loop?</p>
 <nav aria-label="Continue to the next lesson"><a href="dictionaries.html">Next lesson · Dictionaries and structured data</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

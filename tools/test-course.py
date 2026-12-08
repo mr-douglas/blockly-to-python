@@ -1,4 +1,5 @@
 """Check course navigation, shared assets and the offline local-model example."""
+import ast
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
@@ -28,6 +29,18 @@ class Links(HTMLParser):
 
 
 assert len(LESSONS) == 20
+functions_index = next(index for index, entry in enumerate(LESSONS) if entry["slug"] == "functions")
+for entry in LESSONS[:functions_index]:
+    sources = [entry["example"], entry["starter"], entry["solution"]]
+    for source in sources:
+        tree = ast.parse(source)
+        assert not any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.Return))
+                       for node in ast.walk(tree)), entry["slug"]
+    for case in entry["cases"]:
+        assert case[1] is None, (entry["slug"], case[0])
+        if len(case) == 3:
+            assert all(isinstance(statement, ast.Assign) for statement in ast.parse(case[2]).body)
+
 for path in [ROOT / "index.html", *(ROOT / "lessons").glob("*.html")]:
     Links(path)
 

@@ -27,120 +27,111 @@ const COURSE_CHECKS = {
     ]
   },
   "data-types": {
-    "solution": "def read_count(text):\n    clean = text.strip()\n    if clean and all(char in \"0123456789\" for char in clean):\n        return int(clean)\n    return -1\n",
+    "solution": "message = \"Ready\"\nattempts = 3\nwait_seconds = 1.5\nenabled = True\n\nprint(type(message))\nprint(type(attempts))\nprint(type(wait_seconds))\nprint(type(enabled))\n",
     "cases": [
       [
-        "Typical",
-        "read_count(' 12 ')"
-      ],
-      [
-        "Zero",
-        "read_count('0')"
-      ],
-      [
-        "Blank",
-        "read_count('  ')"
-      ],
-      [
-        "Invalid",
-        "read_count('3.5')"
-      ],
-      [
-        "Negative",
-        "read_count('-4')"
+        "Four data types",
+        null
       ]
     ]
   },
   "operators": {
-    "solution": "def estimate_tokens(prompt_size, reply_limit, overhead):\n    if min(prompt_size, reply_limit, overhead) < 0:\n        return -1\n    return prompt_size + reply_limit + overhead\n",
+    "solution": "total = prompt_size + reply_limit + overhead\nprint(total)\nprint(total <= budget)\n",
     "cases": [
       [
         "Typical",
-        "estimate_tokens(40, 100, 8)"
+        null,
+        "prompt_size = 40\nreply_limit = 100\noverhead = 8\nbudget = 160"
       ],
       [
-        "Zero",
-        "estimate_tokens(0, 0, 0)"
+        "Exactly fits",
+        null,
+        "prompt_size = 40\nreply_limit = 100\noverhead = 8\nbudget = 148"
       ],
       [
-        "Invalid",
-        "estimate_tokens(4, 10, -1)"
+        "Over budget",
+        null,
+        "prompt_size = 40\nreply_limit = 100\noverhead = 8\nbudget = 147"
       ]
     ]
   },
   "selection": {
-    "solution": "def route_score(score):\n    if score < 0 or score > 100:\n        return \"invalid\"\n    elif score >= 80:\n        return \"accept\"\n    return \"review\"\n",
+    "solution": "if score < 0:\n    print(\"invalid\")\nelif score >= 80:\n    print(\"accept\")\nelse:\n    print(\"review\")\n",
     "cases": [
       [
         "Typical",
-        "route_score(94)"
+        null,
+        "score = 94"
       ],
       [
         "Threshold",
-        "route_score(80)"
+        null,
+        "score = 80"
       ],
       [
-        "Below",
-        "route_score(79)"
+        "Below threshold",
+        null,
+        "score = 79"
       ],
       [
-        "Invalid high",
-        "route_score(101)"
-      ],
-      [
-        "Invalid low",
-        "route_score(-1)"
+        "Invalid",
+        null,
+        "score = -1"
       ]
     ]
   },
   "boolean-logic": {
-    "solution": "def can_send(consent, allowance, has_personal_data):\n    return consent and allowance > 0 and not has_personal_data\n",
+    "solution": "can_send = consent and allowance > 0 and not has_personal_data\nprint(can_send)\n",
     "cases": [
       [
         "Typical",
-        "can_send(True, 3, False)"
+        null,
+        "consent = True\nallowance = 3\nhas_personal_data = False"
       ],
       [
         "Budget boundary",
-        "can_send(True, 0, False)"
+        null,
+        "consent = True\nallowance = 0\nhas_personal_data = False"
       ],
       [
         "Personal data",
-        "can_send(True, 1, True)"
+        null,
+        "consent = True\nallowance = 1\nhas_personal_data = True"
       ],
       [
         "Missing consent",
-        "can_send(False, 3, False)"
-      ],
-      [
-        "Invalid budget",
-        "can_send(True, -1, False)"
+        null,
+        "consent = False\nallowance = 3\nhas_personal_data = False"
       ]
     ]
   },
   "count-controlled-loops": {
-    "solution": "def draft_labels(n):\n    labels = []\n    for number in range(1, n + 1):\n        labels.append(\"Draft \" + str(number))\n    return labels\n",
+    "solution": "if draft_count < 0:\n    print(\"Invalid count\")\nelse:\n    for number in range(1, draft_count + 1):\n        print(number)\n",
     "cases": [
       [
         "Typical",
-        "draft_labels(3)"
+        null,
+        "draft_count = 3"
       ],
       [
-        "One",
-        "draft_labels(1)"
+        "One draft",
+        null,
+        "draft_count = 1"
       ],
       [
-        "Zero",
-        "draft_labels(0)"
+        "Zero drafts",
+        null,
+        "draft_count = 0"
       ],
       [
         "Invalid",
-        "draft_labels(-2)"
+        null,
+        "draft_count = -2"
       ]
     ]
   },
   "condition-controlled-loops-debug": {
-    "solution": "for number in range(3, 0, -1):\n    print(number)\n",
+    "solution": "remaining = 3\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1\n",
     "cases": [
       [
         "Example",
@@ -149,120 +140,121 @@ const COURSE_CHECKS = {
     ]
   },
   "condition-controlled-loops": {
-    "solution": "def spend_budget(budget, cost):\n    if cost <= 0 or budget < 0:\n        return -1\n    count = 0\n    while budget >= cost:\n        budget -= cost\n        count += 1\n    return count\n",
+    "solution": "if cost <= 0 or budget < 0:\n    print(\"Invalid budget\")\nelse:\n    count = 0\n    while budget >= cost:\n        budget = budget - cost\n        count = count + 1\n    print(count)\n",
     "cases": [
       [
         "Typical",
-        "spend_budget(11, 3)"
+        null,
+        "budget = 11\ncost = 3"
       ],
       [
-        "Exact",
-        "spend_budget(9, 3)"
+        "Exact fit",
+        null,
+        "budget = 9\ncost = 3"
       ],
       [
-        "Empty",
-        "spend_budget(0, 2)"
+        "Empty budget",
+        null,
+        "budget = 0\ncost = 2"
       ],
       [
         "Invalid cost",
-        "spend_budget(8, 0)"
+        null,
+        "budget = 8\ncost = 0"
       ]
     ]
   },
   "strings": {
-    "solution": "def topic_message(text):\n    cleaned = text.strip().lower()\n    if cleaned == \"\":\n        return \"No topic\"\n    return \"Topic: \" + cleaned\n",
+    "solution": "cleaned = topic.strip().lower()\nif cleaned == \"\":\n    print(\"No topic\")\nelse:\n    print(\"Topic: \" + cleaned)\n",
     "cases": [
       [
         "Typical",
-        "topic_message('  SPACE Travel ')"
+        null,
+        "topic = '  SPACE Travel '"
       ],
       [
         "One letter",
-        "topic_message('X')"
+        null,
+        "topic = 'X'"
       ],
       [
         "Blank",
-        "topic_message('  ')"
+        null,
+        "topic = '  '"
       ]
     ]
   },
   "lists": {
-    "solution": "def shortlist(items, n):\n    if n <= 0:\n        return []\n    return items[:n]\n",
+    "solution": "if n <= 0:\n    shortlist = []\nelse:\n    shortlist = items[:n]\nprint(shortlist)\n",
     "cases": [
       [
         "Typical",
-        "shortlist(['art', 'robotics', 'music'], 2)"
+        null,
+        "items = ['art', 'robotics', 'music']\nn = 2"
       ],
       [
         "Empty list",
-        "shortlist([], 3)"
+        null,
+        "items = []\nn = 3"
       ],
       [
         "More than available",
-        "shortlist(['art'], 5)"
+        null,
+        "items = ['art']\nn = 5"
       ],
       [
         "Invalid count",
-        "shortlist(['art'], -1)"
+        null,
+        "items = ['art']\nn = -1"
       ]
     ]
   },
   "iterating-lists": {
-    "solution": "def clean_notes(notes):\n    cleaned = []\n    for note in notes:\n        if isinstance(note, str) and note.strip():\n            cleaned.append(note.strip())\n    return cleaned\n",
+    "solution": "cleaned = []\nfor note in notes:\n    text = note.strip()\n    if text != \"\":\n        cleaned.append(text)\nprint(cleaned)\n",
     "cases": [
       [
         "Typical",
-        "clean_notes(['  hello ', 'world'])"
+        null,
+        "notes = ['  hello ', 'world']"
       ],
       [
         "Empty",
-        "clean_notes([])"
+        null,
+        "notes = []"
       ],
       [
-        "Spaces",
-        "clean_notes([' ', 'a ', ''])"
-      ],
-      [
-        "Wrong types",
-        "clean_notes([None, 4, ' valid '])"
+        "Blank entries",
+        null,
+        "notes = [' ', 'a ', '']"
       ]
     ]
   },
   "dictionaries": {
-    "solution": "def display_label(record):\n    label = record.get(\"label\")\n    if isinstance(label, str) and label.strip():\n        return label.strip()\n    return \"Unknown\"\n",
+    "solution": "label = record.get(\"label\", \"\").strip()\nif label == \"\":\n    print(\"Unknown\")\nelse:\n    print(label)\n",
     "cases": [
       [
         "Typical",
-        "display_label({'label': ' music '})"
+        null,
+        "record = {'label': ' music '}"
       ],
       [
         "Missing",
-        "display_label({})"
+        null,
+        "record = {}"
       ],
       [
         "Blank",
-        "display_label({'label': '  '})"
-      ],
-      [
-        "Wrong type",
-        "display_label({'label': 3})"
+        null,
+        "record = {'label': '  '}"
       ]
     ]
   },
   "functions": {
-    "solution": "def reply_for(question):\n    clean = question.strip()\n    if not clean:\n        return \"Ask a question\"\n    return \"Question: \" + clean\n",
+    "solution": "def ready_message():\n    return \"Ready to help\"\n",
     "cases": [
       [
-        "Typical",
-        "reply_for('What is AI?')"
-      ],
-      [
-        "Trim",
-        "reply_for('  Hello  ')"
-      ],
-      [
-        "Blank",
-        "reply_for('   ')"
+        "Return a message",
+        "ready_message()"
       ]
     ]
   },
@@ -342,7 +334,7 @@ const COURSE_CHECKS = {
     ]
   },
   "prompts": {
-    "solution": "def build_prompt(question):\n    clean = question.strip()\n    if not clean:\n        return \"\"\n    return \"Use the catalogue only.\" + \"\\nQuestion: \" + clean\n",
+    "solution": "def build_prompt(question):\n    clean = question.strip()\n    if clean == \"\":\n        return \"\"\n    return \"Use the catalogue only.\" + \"\\nQuestion: \" + clean\n",
     "cases": [
       [
         "Typical",
@@ -359,7 +351,7 @@ const COURSE_CHECKS = {
     ]
   },
   "model-responses": {
-    "solution": "def safe_category(result):\n    category = result.get(\"category\")\n    score = result.get(\"score\")\n    if category in [\"art\", \"music\", \"sport\"] and type(score) is int and 80 <= score <= 100:\n        return category\n    return \"review\"\n",
+    "solution": "def safe_category(result):\n    category = result.get(\"category\")\n    score = result.get(\"score\")\n    if category in [\"art\", \"music\", \"sport\"] and type(score) == int and score >= 80 and score <= 100:\n        return category\n    return \"review\"\n",
     "cases": [
       [
         "Typical",
@@ -388,32 +380,37 @@ const COURSE_CHECKS = {
     ]
   },
   "local-models": {
-    "solution": "def ask_model(question, send):\n    clean = question.strip()\n    if not clean:\n        return \"Ask a question\"\n    try:\n        reply = send(clean)\n    except ValueError:\n        return \"Model unavailable\"\n    if not isinstance(reply, str) or not reply.strip():\n        return \"Model unavailable\"\n    return reply.strip()\n",
+    "solution": "def ask_model(question, send):\n    clean = question.strip()\n    if clean == \"\":\n        return \"Ask a question\"\n    try:\n        reply = send(clean)\n    except ValueError:\n        return \"Model unavailable\"\n    if type(reply) != str or reply.strip() == \"\":\n        return \"Model unavailable\"\n    return reply.strip()\n",
     "cases": [
       [
         "Typical",
-        "ask_model('  Hello ', lambda question: ' Reply: ' + question + ' ')"
+        "ask_model('  Hello ', recorded)",
+        "def recorded(question):\n    return \" Reply: \" + question + \" \""
       ],
       [
         "Blank input",
-        "ask_model(' ', lambda question: 1 / 0)"
+        "ask_model(' ', recorded)",
+        "def recorded(question):\n    raise AssertionError(\"Should not be called\")"
       ],
       [
         "Empty reply",
-        "ask_model('Hello', lambda question: '')"
+        "ask_model('Hello', recorded)",
+        "def recorded(question):\n    return \"\""
       ],
       [
         "Missing reply",
-        "ask_model('Hello', lambda question: None)"
+        "ask_model('Hello', recorded)",
+        "def recorded(question):\n    return None"
       ],
       [
         "Unavailable",
-        "ask_model('Hello', lambda question: int('unavailable'))"
+        "ask_model('Hello', recorded)",
+        "def recorded(question):\n    return int(\"unavailable\")"
       ]
     ]
   },
   "independent-project": {
-    "solution": "def should_query(question, matches):\n    return isinstance(question, str) and bool(question.strip()) and isinstance(matches, list) and bool(matches)\n",
+    "solution": "def should_query(question, matches):\n    return type(question) == str and question.strip() != \"\" and type(matches) == list and matches != []\n",
     "cases": [
       [
         "Typical",

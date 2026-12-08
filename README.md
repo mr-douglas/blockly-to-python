@@ -8,8 +8,9 @@ is [Blockly to Python](https://mr-douglas.github.io/blockly-to-python/).
 
 Open the contents and choose a lesson. Follow the prediction, edit the starter
 in Python, then use **Run code** to try it and **Check my code** to check it.
-When the task defines a function, **Run code** calls it with the first example
-input. **Check my code** runs the available normal, boundary and invalid cases
+For an exercise with starting values, **Run code** uses the values shown above
+the editor. When the task defines a function, **Run code** calls it with the first
+example input. **Check my code** runs the available normal, boundary and invalid cases
 and reports differences. The examples run in a browser worker with Skulpt.
 CodeMirror provides indentation and highlighting. The lesson does not send
 student code to a server.
@@ -29,6 +30,9 @@ the checks for formative practice.
 Run `python -m http.server 8000` from the repository root and open
 <http://localhost:8000/>. For live AI, follow the local model steps on the course
 contents page. Browser exercises require no AI installation.
+
+Before the functions lesson, students write ordinary scripts. A test can supply
+starting assignments as the optional third element of a case in `tools/lessons.py`.
 
 Edit `tools/lessons.py` and run `python tools/build.py` to regenerate the contents,
 individual lesson pages and exercise tests. Commit the generated files with the

@@ -11,37 +11,40 @@
 <main class="wrap">
 <nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="count-controlled-loops.html">Lesson 7</a> · Lesson 8</nav>
 <h1>Condition-controlled loops</h1>
-<p><strong>Learning objective.</strong> Repeat while a condition is true and update the value that makes the loop stop.</p>
+<p><strong>Learning objective.</strong> Repeat while a condition is true and update the value that makes it stop.</p>
 <h2>Read the Python example</h2><section class="panel"><div class="practice-controls">
 <label for="example">Example code</label>
 <textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
 remaining = 3
 while remaining &gt; 0:
     print(remaining)
-    remaining -= 1
+    remaining = remaining - 1
 </textarea>
 <div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
+
 <h2>Predict the output</h2>
 <p>What would happen if you removed the last line?</p>
 <details><summary>Check the prediction</summary><p>The loop would keep printing 3. Nothing would make the condition false.</p></details>
 <h2>Guided task</h2>
-<p>Spend as many full requests as fit in budget and return the count. If cost is zero or negative, or budget is negative, return -1. Use a while loop to model spending.</p>
+<p>Spend as many full requests as fit in budget and print the count. If cost is zero or negative, or budget is negative, print Invalid budget instead.</p>
+<p><strong>Example input.</strong> Run code supplies this example. Check my code also tries the other cases.</p><pre class="sample-input"><code>budget = 11
+cost = 3</code></pre>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
-def spend_budget(budget, cost):
-    count = 0
-    return count
+count = 0
+# Check the inputs, then keep spending while another request fits.
+print(count)
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="condition-controlled-loops" data-example="spend_budget(11, 3)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="condition-controlled-loops">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Subtract cost and increase count inside the loop. Guard against a zero cost before starting.</p></details>
-<h2>Debugging task</h2><p>Fix the non-terminating loop so it prints 3, 2 and 1.</p>
+<details><summary>Show a hint</summary><p>Check the inputs before the loop. Subtract cost and increase count inside the loop. Print the count after the loop ends.</p></details>
+<h2>Debugging task</h2><p>Fix the loop so it stops after printing 3, 2 and 1.</p>
 <section class="panel"><div class="practice-controls">
 <label for="debug">Debugging code</label>
 <textarea id="debug" spellcheck="false" autocapitalize="off" autocomplete="off">
@@ -53,15 +56,15 @@ while remaining &gt; 0:
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
 <h2>Apply it to your project</h2>
-<p>Set a bound on retries so an offline model does not trap the user.</p>
+<p>Set a limit on the number of times an application tries a request.</p>
 
 <h2>Optional extension</h2>
-<p>Return the unused budget as a second result.</p>
+<p>Print the unused budget on a second line.</p>
 <h2>Reflection</h2>
 <p>Which line guarantees that the loop will eventually finish?</p>
 <nav aria-label="Continue to the next lesson"><a href="strings.html">Next lesson · Strings and user-facing text</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

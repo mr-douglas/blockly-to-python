@@ -11,10 +11,10 @@
 <main class="wrap">
 <nav aria-label="Lesson navigation"><a href="../index.html">Course contents</a> · <a href="variables.html">Lesson 2</a> · Lesson 3</nav>
 <h1>Data types</h1>
-<p><strong>Learning objective.</strong> Recognise integers, decimals, strings and Boolean values.</p>
+<p><strong>Learning objective.</strong> Recognise integers, decimal numbers, strings and Boolean values.</p>
 <h2>Read the same program in two forms</h2>
 <div class="comparison">
-<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/data-types.png" alt="Print the number 3, the decimal 1.5, the text Ready, and the Boolean true."></figure>
+<figure class="panel"><h3>Blockly</h3><img src="../assets/blocks/data-types.png" alt="Print an integer, a decimal, a string and a Boolean."></figure>
 <section class="panel"><h3>Python</h3><div class="practice-controls">
 <label for="example">Example code</label>
 <textarea id="example" spellcheck="false" autocapitalize="off" autocomplete="off">
@@ -28,34 +28,41 @@ print(True)
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
 </div>
+<p>Python calls a whole number int, a decimal number float, text str, and a true-or-false value bool. The built-in type tool reports the type of a value.</p>
 <h2>Predict the output</h2>
-<p>Would 3 and &quot;3&quot; behave the same when you add 1?</p>
-<details><summary>Check the prediction</summary><p>No. 3 is an integer. Convert text with int before using it in arithmetic.</p></details>
+<p>What changes when you print &quot;3&quot; instead of 3? Can you tell from the output alone?</p>
+<details><summary>Check the prediction</summary><p>Both look like 3 in the output. Quotes make the value text, even when the text looks like a number.</p></details>
 <h2>Guided task</h2>
-<p>Return the integer from a string of decimal digits. Ignore surrounding spaces. Return -1 for blank or invalid text, including negative numbers. Inputs are strings.</p>
+<p>Give message a string, attempts an integer, wait_seconds a decimal number and enabled a Boolean. Keep the print lines. They show what kind of value Python stored.</p>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
-def read_count(text):
-    clean = text
-    return -1
+message = 0
+attempts = &quot;3&quot;
+wait_seconds = &quot;1.5&quot;
+enabled = &quot;True&quot;
+
+print(type(message))
+print(type(attempts))
+print(type(wait_seconds))
+print(type(enabled))
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="data-types" data-example="read_count(&#x27; 12 &#x27;)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="data-types">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Strip spaces, then check the text is non-empty and each character is a digit from 0 to 9.</p></details>
+<details><summary>Show a hint</summary><p>Only text needs quotes. True starts with a capital T. type() is a built-in tool that tells you the kind of value, such as str for text or float for a decimal number. You can leave the four print lines as they are.</p></details>
 
 <h2>Apply it to your project</h2>
-<p>Validate a request limit entered in a form.</p>
+<p>Use numbers for counts, text for messages, and True or False for whether the model is ready.</p>
 
 <h2>Optional extension</h2>
-<p>Add a separate check for a maximum permitted count.</p>
+<p>Try changing attempts from 3 to &quot;3&quot; again. Run the program and read the type label.</p>
 <h2>Reflection</h2>
-<p>Why is it useful to validate text before converting it?</p>
+<p>Why might two values that look the same in the output still be different in Python?</p>
 <nav aria-label="Continue to the next lesson"><a href="operators.html">Next lesson · Operators and expressions</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>

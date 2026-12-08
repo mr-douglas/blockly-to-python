@@ -33,7 +33,7 @@ LESSONS = [
     lesson("variables", "Variables and application state",
         "Create and update a named value that an application needs to remember.",
         "score = 0\nprint(score)",
-        "If you insert score += 3 before print, what changes?",
+        "If you insert score = score + 3 before print, what changes?",
         "The program prints 3. The update reads the old score and adds 3.",
         "A demo application starts with 8 requests left. Print that starting value. Then use 3 requests by subtracting 3 from requests_left, and print the new value. The output should be 8 and then 5, on separate lines.",
         """
@@ -54,91 +54,71 @@ LESSONS = [
         "What would happen if you wrote requests_left = 3 instead of requests_left = requests_left - 3?",
         image=("variables", "Set score to 0, then print score.")),
     lesson("data-types", "Data types",
-        "Recognise integers, decimals, strings and Boolean values.",
+        "Recognise integers, decimal numbers, strings and Boolean values.",
         'print(3)\nprint(1.5)\nprint("Ready")\nprint(True)',
-        "Would 3 and \"3\" behave the same when you add 1?",
-        "No. 3 is an integer. Convert text with int before using it in arithmetic.",
-        "Return the integer from a string of decimal digits. Ignore surrounding spaces. Return -1 for blank or invalid text, including negative numbers. Inputs are strings.",
-        "def read_count(text):\n    clean = text\n    return -1",
-        """
-        def read_count(text):
-            clean = text.strip()
-            if clean and all(char in "0123456789" for char in clean):
-                return int(clean)
-            return -1
-        """,
-        [("Typical", "read_count(' 12 ')"), ("Zero", "read_count('0')"), ("Blank", "read_count('  ')"),
-         ("Invalid", "read_count('3.5')"), ("Negative", "read_count('-4')")],
-        "Strip spaces, then check the text is non-empty and each character is a digit from 0 to 9.",
-        "Validate a request limit entered in a form.",
-        "Add a separate check for a maximum permitted count.",
-        "Why is it useful to validate text before converting it?",
-        image=("data-types", "Print the number 3, the decimal 1.5, the text Ready, and the Boolean true.")),
+        'What changes when you print "3" instead of 3? Can you tell from the output alone?',
+        "Both look like 3 in the output. Quotes make the value text, even when the text looks like a number.",
+        "Give message a string, attempts an integer, wait_seconds a decimal number and enabled a Boolean. Keep the print lines. They show what kind of value Python stored.",
+        'message = 0\nattempts = "3"\nwait_seconds = "1.5"\nenabled = "True"\n\nprint(type(message))\nprint(type(attempts))\nprint(type(wait_seconds))\nprint(type(enabled))',
+        'message = "Ready"\nattempts = 3\nwait_seconds = 1.5\nenabled = True\n\nprint(type(message))\nprint(type(attempts))\nprint(type(wait_seconds))\nprint(type(enabled))',
+        [("Four data types", None)],
+        "Only text needs quotes. True starts with a capital T. type() is a built-in tool that tells you the kind of value, such as str for text or float for a decimal number. You can leave the four print lines as they are.",
+        "Use numbers for counts, text for messages, and True or False for whether the model is ready.",
+        'Try changing attempts from 3 to "3" again. Run the program and read the type label.',
+        "Why might two values that look the same in the output still be different in Python?",
+        image=("data-types", "Print an integer, a decimal, a string and a Boolean.")),
     lesson("operators", "Operators and expressions",
-        "Use arithmetic to calculate a total and use comparison to check a limit.",
+        "Use arithmetic to calculate a total and a comparison to check a limit.",
         "print(5 + 3)",
         "What would 5 + 3 * 2 print? How could you make addition happen first?",
-        "It prints 11. Write (5 + 3) * 2 to print 16.",
-        "Return prompt_size + reply_limit + overhead. If any of the three counts is negative, return -1.",
-        "def estimate_tokens(prompt_size, reply_limit, overhead):\n    return prompt_size",
-        """
-        def estimate_tokens(prompt_size, reply_limit, overhead):
-            if min(prompt_size, reply_limit, overhead) < 0:
-                return -1
-            return prompt_size + reply_limit + overhead
-        """,
-        [("Typical", "estimate_tokens(40, 100, 8)"), ("Zero", "estimate_tokens(0, 0, 0)"),
-         ("Invalid", "estimate_tokens(4, 10, -1)")],
-        "Add the three values. A comparison with 0 can identify an invalid count.",
-        "Use an estimate to decide if a request is small enough for your model.",
-        "Print a warning if the total is above 512.",
-        "Where would you put parentheses if the reply allowance were doubled?",
+        "The * sign means multiply. Python multiplies first, so it prints 11. Write (5 + 3) * 2 to print 16.",
+        "Add prompt_size, reply_limit and overhead to get the total. Print it. On the next line, print True if the total is at most budget and False otherwise. Use a comparison expression.",
+        "total = prompt_size\nprint(total)\n# Print the result of comparing total with budget.",
+        "total = prompt_size + reply_limit + overhead\nprint(total)\nprint(total <= budget)",
+        [("Typical", None, "prompt_size = 40\nreply_limit = 100\noverhead = 8\nbudget = 160"),
+         ("Exactly fits", None, "prompt_size = 40\nreply_limit = 100\noverhead = 8\nbudget = 148"),
+         ("Over budget", None, "prompt_size = 40\nreply_limit = 100\noverhead = 8\nbudget = 147")],
+        "The expression total <= budget means total is less than or equal to budget. It produces a Boolean you can print directly.",
+        "Estimate whether the input and answer will fit in a request budget.",
+        "Predict what changes if the reply allowance is doubled. Try it by changing the expression for total.",
+        "Which symbol makes the exact budget count as a fit?",
         image=("operators", "Print the addition expression 5 plus 3.")),
     lesson("selection", "Selection",
         "Choose a branch with if, elif and else.",
-        '''
+        """
         score = 10
         if score >= 10:
             print("You win!")
         else:
             print("Keep collecting!")
-        ''',
+        """,
         "Which branch runs at exactly 10? What changes if the condition is score > 10?",
         "With >= the first branch runs at 10. With >, 10 goes to the else branch.",
-        "Return invalid for a score outside 0–100, accept for 80 or above, and review otherwise.",
-        "def route_score(score):\n    if score >= 80:\n        return 'accept'\n    return 'review'",
-        """
-        def route_score(score):
-            if score < 0 or score > 100:
-                return "invalid"
-            elif score >= 80:
-                return "accept"
-            return "review"
-        """,
-        [("Typical", "route_score(94)"), ("Threshold", "route_score(80)"), ("Below", "route_score(79)"),
-         ("Invalid high", "route_score(101)"), ("Invalid low", "route_score(-1)")],
-        "Check invalid scores first. A score of 101 would also pass the acceptance check.",
-        "Show an uncertain classification to a person for review.",
-        "Split review into two categories using another threshold.",
-        "Why does the order of these checks matter?",
+        "Use the given score. Print invalid if the score is below 0. For the remaining scores, print accept for 80 or above and review otherwise.",
+        'if score >= 80:\n    print("accept")\nelse:\n    print("review")',
+        'if score < 0:\n    print("invalid")\nelif score >= 80:\n    print("accept")\nelse:\n    print("review")',
+        [("Typical", None, "score = 94"), ("Threshold", None, "score = 80"),
+         ("Below threshold", None, "score = 79"), ("Invalid", None, "score = -1")],
+        "Put the negative-score check first, then use elif to check another condition. elif means else if. Python runs the first matching branch. Indent each print line under its branch.",
+        "Show uncertain model responses to a person for review.",
+        "Add a separate review message for a score below 50.",
+        "What would happen to a score of -1 if the invalid branch were removed?",
         image=("if-else", "If score is at least 10, print You win! Otherwise print Keep collecting!")),
     lesson("boolean-logic", "Boolean logic",
         "Combine conditions with and, or and not.",
         "print(True and False)",
         "What changes if you replace and with or?",
-        "and is False here because both sides must be true. or gives True.",
-        "Return True only when there is consent, an allowance above zero, and no personal data in the sample. Return False otherwise.",
-        "def can_send(consent, allowance, has_personal_data):\n    return consent",
-        """
-        def can_send(consent, allowance, has_personal_data):
-            return consent and allowance > 0 and not has_personal_data
-        """,
-        [("Typical", "can_send(True, 3, False)"), ("Budget boundary", "can_send(True, 0, False)"),
-         ("Personal data", "can_send(True, 1, True)"), ("Missing consent", "can_send(False, 3, False)"),
-         ("Invalid budget", "can_send(True, -1, False)")],
-        "All three conditions must hold. Use not to reverse the personal-data flag.",
-        "Check the conditions in application code before requesting an AI response.",
-        "Return a message explaining why the request was refused.",
+        "and gives False here because both sides must be true. or gives True because at least one side is true.",
+        "Assign a Boolean to can_send and print it. It should be True only if there is consent, the allowance is above zero, and the sample contains no personal data.",
+        "can_send = consent\nprint(can_send)",
+        "can_send = consent and allowance > 0 and not has_personal_data\nprint(can_send)",
+        [("Typical", None, "consent = True\nallowance = 3\nhas_personal_data = False"),
+         ("Budget boundary", None, "consent = True\nallowance = 0\nhas_personal_data = False"),
+         ("Personal data", None, "consent = True\nallowance = 1\nhas_personal_data = True"),
+         ("Missing consent", None, "consent = False\nallowance = 3\nhas_personal_data = False")],
+        "Join all three checks with and. not changes True to False and False to True.",
+        "Check an application’s rules before requesting an AI response.",
+        "Use an if statement to print a short explanation when can_send is False.",
         "Why would or permit requests you meant to stop?",
         image=("boolean-logic", "Print true and false using a Blockly Boolean expression.")),
     lesson("count-controlled-loops", "Count-controlled loops",
@@ -146,147 +126,126 @@ LESSONS = [
         'for number in range(3):\n    print("Spawn a coin!")',
         "How many lines print? Is the stop value 3 included in range(3)?",
         "Three lines print. range(3) supplies 0, 1 and 2. The stop value is excluded.",
-        "Return a list of labels starting at Draft 1 and ending at Draft n. Return an empty list when n is zero or negative.",
-        "def draft_labels(n):\n    labels = []\n    return labels",
-        """
-        def draft_labels(n):
-            labels = []
-            for number in range(1, n + 1):
-                labels.append("Draft " + str(number))
-            return labels
-        """,
-        [("Typical", "draft_labels(3)"), ("One", "draft_labels(1)"), ("Zero", "draft_labels(0)"),
-         ("Invalid", "draft_labels(-2)")],
-        "Use range(1, n + 1). Convert the number to text with str().",
-        "Give each draft in a batch a visible label.",
-        "Try adding the batch name to every label.",
-        "Why do you need n + 1 in this range?",
+        "Use a for loop to print the draft numbers from 1 to draft_count, one per line. If the count is zero, print nothing. If the count is negative, print Invalid count.",
+        "for number in range(draft_count):\n    print(number)",
+        'if draft_count < 0:\n    print("Invalid count")\nelse:\n    for number in range(1, draft_count + 1):\n        print(number)',
+        [("Typical", None, "draft_count = 3"), ("One draft", None, "draft_count = 1"),
+         ("Zero drafts", None, "draft_count = 0"), ("Invalid", None, "draft_count = -2")],
+        "Use range(1, draft_count + 1). With two values, range starts at the first and stops just before the second. Indent the print line under for.",
+        "Give each draft in a batch its own number.",
+        "Change the program so it starts numbering at 10 instead of 1.",
+        "Why do you need draft_count + 1 in this range?",
         image=("loops", "Repeat three times and print Spawn a coin! each time.")),
     lesson("condition-controlled-loops", "Condition-controlled loops",
-        "Repeat while a condition is true and update the value that makes the loop stop.",
-        "remaining = 3\nwhile remaining > 0:\n    print(remaining)\n    remaining -= 1",
+        "Repeat while a condition is true and update the value that makes it stop.",
+        "remaining = 3\nwhile remaining > 0:\n    print(remaining)\n    remaining = remaining - 1",
         "What would happen if you removed the last line?",
         "The loop would keep printing 3. Nothing would make the condition false.",
-        "Spend as many full requests as fit in budget and return the count. If cost is zero or negative, or budget is negative, return -1. Use a while loop to model spending.",
-        "def spend_budget(budget, cost):\n    count = 0\n    return count",
+        "Spend as many full requests as fit in budget and print the count. If cost is zero or negative, or budget is negative, print Invalid budget instead.",
+        "count = 0\n# Check the inputs, then keep spending while another request fits.\nprint(count)",
         """
-        def spend_budget(budget, cost):
-            if cost <= 0 or budget < 0:
-                return -1
+        if cost <= 0 or budget < 0:
+            print("Invalid budget")
+        else:
             count = 0
             while budget >= cost:
-                budget -= cost
-                count += 1
-            return count
+                budget = budget - cost
+                count = count + 1
+            print(count)
         """,
-        [("Typical", "spend_budget(11, 3)"), ("Exact", "spend_budget(9, 3)"), ("Empty", "spend_budget(0, 2)"),
-         ("Invalid cost", "spend_budget(8, 0)")],
-        "Subtract cost and increase count inside the loop. Guard against a zero cost before starting.",
-        "Set a bound on retries so an offline model does not trap the user.",
-        "Return the unused budget as a second result.",
+        [("Typical", None, "budget = 11\ncost = 3"), ("Exact fit", None, "budget = 9\ncost = 3"),
+         ("Empty budget", None, "budget = 0\ncost = 2"), ("Invalid cost", None, "budget = 8\ncost = 0")],
+        "Check the inputs before the loop. Subtract cost and increase count inside the loop. Print the count after the loop ends.",
+        "Set a limit on the number of times an application tries a request.",
+        "Print the unused budget on a second line.",
         "Which line guarantees that the loop will eventually finish?",
         debug=("remaining = 3\nwhile remaining > 0:\n    print(remaining)",
-               "Fix the non-terminating loop so it prints 3, 2 and 1.")),
+               "Fix the loop so it stops after printing 3, 2 and 1.")),
     lesson("strings", "Strings and user-facing text",
-        "Normalise user input using strip, lower and string concatenation.",
+        "Normalise text with strip and lower, then join strings with +.",
         'name = "  ROBIN  "\nprint("Hello, " + name.strip().lower())',
         "Which operation changes the spaces and which changes the case?",
-        "strip removes leading and trailing spaces. lower changes letters to lowercase.",
-        "Return Topic: followed by a space and the trimmed, lowercase topic. Return No topic for blank input.",
-        "def topic_message(text):\n    return 'Topic: ' + text",
-        """
-        def topic_message(text):
-            cleaned = text.strip().lower()
-            if cleaned == "":
-                return "No topic"
-            return "Topic: " + cleaned
-        """,
-        [("Typical", "topic_message('  SPACE Travel ')"), ("One letter", "topic_message('X')"),
-         ("Blank", "topic_message('  ')")],
-        "Assign the cleaned text to a variable and test it before concatenating.",
+        "strip removes leading and trailing spaces. lower changes letters to lowercase. Both are methods, operations written after a dot on a value.",
+        "Clean the given topic text by trimming it and making it lowercase. Print Topic: followed by a space and the cleaned text. Print No topic for blank input.",
+        'cleaned = topic\nprint("Topic: " + cleaned)',
+        'cleaned = topic.strip().lower()\nif cleaned == "":\n    print("No topic")\nelse:\n    print("Topic: " + cleaned)',
+        [("Typical", None, "topic = '  SPACE Travel '"), ("One letter", None, "topic = 'X'"),
+         ("Blank", None, "topic = '  '")],
+        "Store the result of both methods in cleaned. Compare it with the empty string before you join it to the label.",
         "Normalise a form input before adding it to a prompt.",
-        "Preserve the original capitalisation in the message but use lowercase for matching.",
-        "Do string methods change the original string, or return a new one?"),
+        "Preserve the capitalisation in the message by removing the lower() call.",
+        "Does strip change the original value of topic or return new text?"),
     lesson("lists", "Lists and shortlists",
-        "Store several values together and use indexes and slices safely.",
+        "Store several values in a list, then use indexes and slices.",
         'inventory = ["coin", "key", "potion"]\nprint(inventory)',
-        "What does the program print? Change the last line to print(inventory[0]).",
-        "The program prints the whole list. inventory[0] prints coin because indexing starts at zero.",
-        "Return the first n entries in items without changing the original. Return an empty list if n is zero or negative.",
-        "def shortlist(items, n):\n    return items",
+        "Predict the output. Then change the last line to print(inventory[0]).",
+        "The example prints the whole list. inventory[0] prints coin because indexing starts at zero.",
+        "Print a list containing the first n entries in items. If n is zero or negative, print an empty list. If there are fewer than n entries, print all the available entries.",
+        "shortlist = items\nprint(shortlist)",
         """
-        def shortlist(items, n):
-            if n <= 0:
-                return []
-            return items[:n]
+        if n <= 0:
+            shortlist = []
+        else:
+            shortlist = items[:n]
+        print(shortlist)
         """,
-        [("Typical", "shortlist(['art', 'robotics', 'music'], 2)"), ("Empty list", "shortlist([], 3)"),
-         ("More than available", "shortlist(['art'], 5)"), ("Invalid count", "shortlist(['art'], -1)")],
-        "Use a slice with a missing start index. Check the count first.",
-        "Send a short list of relevant results to the model.",
-        "Add a check that removes duplicates while preserving their original order.",
+        [("Typical", None, "items = ['art', 'robotics', 'music']\nn = 2"),
+         ("Empty list", None, "items = []\nn = 3"),
+         ("More than available", None, "items = ['art']\nn = 5"),
+         ("Invalid count", None, "items = ['art']\nn = -1")],
+        "items[:n] takes a slice from the start up to, but excluding, index n. A slice can end beyond the list. Use [] for the empty list.",
+        "Send a shortlist of relevant results to the model.",
+        "Try printing items[1:] to see what leaving out the end does.",
         "Why is a slice useful when fewer results exist than you requested?",
         image=("lists", "Store coin, key and potion in inventory and print the list.")),
     lesson("iterating-lists", "Iterating through lists",
-        "Combine a loop and selection to process each item in a collection.",
-        'words = [" art ", "", "music"]\nfor word in words:\n    if word.strip():\n        print(word.strip())',
+        "Loop through a list and build a new list from the entries you want.",
+        'words = [" art ", "", "music"]\nfor word in words:\n    if word.strip() != "":\n        print(word.strip())',
         "Why does this print two lines even though there are three items?",
-        "The empty item has no text after strip, so the condition is false.",
-        "Return a new list containing the stripped non-blank strings in order. Skip entries that are not strings.",
-        "def clean_notes(notes):\n    cleaned = []\n    return cleaned",
+        "The loop takes one word at a time. The condition is false for the empty string, so that word is skipped.",
+        "The notes list contains only strings. Print a new list containing every non-blank note, with spaces trimmed, in its original order.",
+        "cleaned = []\n# Process each note here.\nprint(cleaned)",
         """
-        def clean_notes(notes):
-            cleaned = []
-            for note in notes:
-                if isinstance(note, str) and note.strip():
-                    cleaned.append(note.strip())
-            return cleaned
+        cleaned = []
+        for note in notes:
+            text = note.strip()
+            if text != "":
+                cleaned.append(text)
+        print(cleaned)
         """,
-        [("Typical", "clean_notes(['  hello ', 'world'])"), ("Empty", "clean_notes([])"),
-         ("Spaces", "clean_notes([' ', 'a ', ''])"), ("Wrong types", "clean_notes([None, 4, ' valid '])")],
-        "Check that an entry is a string before using strip().",
-        "Clean rows of sample input before starting a batch.",
-        "Count how many entries were skipped.",
-        "Why is isinstance placed before strip in the condition?"),
+        [("Typical", None, "notes = ['  hello ', 'world']"), ("Empty", None, "notes = []"),
+         ("Blank entries", None, "notes = [' ', 'a ', '']")],
+        "Use for note in notes to read each item. cleaned.append(text) adds one item to the end of the new list. Keep the final print outside the loop.",
+        "Clean sample text before starting a batch of AI requests.",
+        "Use a second variable to count how many blank entries you skipped.",
+        "What would change if you indented the final print inside the loop?"),
     lesson("dictionaries", "Dictionaries and structured data",
         "Read named fields from a record and supply a default for missing data.",
-        'result = {"label": "music", "score": 0.8}\nprint(result["label"])\nprint(result.get("source", "unknown"))',
+        'result = {"label": "music", "score": 80}\nprint(result["label"])\nprint(result.get("source", "unknown"))',
         "What is printed for source? What would result['source'] do instead?",
         "get returns the supplied default. Square brackets would raise KeyError for a missing key.",
-        "Return a model record’s non-blank string label with surrounding spaces removed. Return Unknown if the label is missing, blank or the wrong type. The record is a dictionary.",
-        "def display_label(record):\n    return record['label']",
-        """
-        def display_label(record):
-            label = record.get("label")
-            if isinstance(label, str) and label.strip():
-                return label.strip()
-            return "Unknown"
-        """,
-        [("Typical", "display_label({'label': ' music '})"), ("Missing", "display_label({})"),
-         ("Blank", "display_label({'label': '  '})"), ("Wrong type", "display_label({'label': 3})")],
-        "Read the field with get and check its type before using a string method.",
+        "The record may contain a text label or have no label at all. Print the label without surrounding spaces. Print Unknown if it is missing or blank.",
+        'label = record["label"]\nprint(label)',
+        'label = record.get("label", "").strip()\nif label == "":\n    print("Unknown")\nelse:\n    print(label)',
+        [("Typical", None, "record = {'label': ' music '}"), ("Missing", None, "record = {}"),
+         ("Blank", None, "record = {'label': '  '}")],
+        "Use record.get with an empty-string default, then strip the result and check for blank text.",
         "Show a result card even when a model leaves a field out.",
-        "Display a confidence field only if it is a number.",
+        "Read a second field called source and display No source when it is missing.",
         "When would you prefer brackets over get?"),
     lesson("functions", "Functions and reusable behaviour",
         "Give an operation a name, call it and use the value it returns.",
         'def award_coin():\n    print("+1 coin!")\n\naward_coin()',
         "When does the line inside award_coin run? What happens if the final line is removed?",
         "The print statement runs when the function is called. The task below uses return to give a value back to the caller.",
-        "Write reply_for(question). Trim the text. Return Ask a question if it is blank. Otherwise return Question: followed by a space and the trimmed text.",
-        "def reply_for(question):\n    pass",
-        """
-        def reply_for(question):
-            clean = question.strip()
-            if not clean:
-                return "Ask a question"
-            return "Question: " + clean
-        """,
-        [("Typical", "reply_for('What is AI?')"), ("Trim", "reply_for('  Hello  ')"), ("Blank", "reply_for('   ')")],
-        "Store the stripped question and use return in both paths.",
-        "Make a separate function for preparing input before the model call.",
-        "Add a second function that calls reply_for and prints its returned text.",
-        "Why is a return value easier to test than a print statement?",
+        "Define a function named ready_message with empty parentheses. Inside it, return the string Ready to help. The checker calls your function and reads the returned value.",
+        'def ready_message():\n    print("Ready to help")',
+        'def ready_message():\n    return "Ready to help"',
+        [("Return a message", "ready_message()")],
+        "Keep the def line and its colon. Change the indented print line to return the string. return hands a value back to whoever called the function.",
+        "Give a repeated step in your application a name so you can call it from more than one place.",
+        "Try print(ready_message()) in the example editor after defining the function. Describe what the function does and what print does.",
+        "If the function prints the right words but returns nothing, what will another part of the program receive?",
         image=("functions", "Define award_coin to print +1 coin!, then call award_coin.")),
     lesson("parameters-and-tests", "Parameters and test cases",
         "Use a function parameter to vary a rule and test it at the boundary.",
@@ -301,14 +260,14 @@ LESSONS = [
         """,
         [("Typical", "fits('cat', 8)"), ("Exact boundary", "fits('hello', 5)"), ("One over", "fits('abcd', 3)"),
          ("Empty at zero", "fits('', 0)"), ("Invalid limit", "fits('', -1)")],
-        "At most includes equality. Add a specific test for negative limits.",
+        "text and limit are parameters, names for the two inputs. len(text) counts characters. At most includes equality, so use <= and check that limit is non-negative.",
         "Protect the model from excessively long inputs.",
-        "Add a second parameter for a minimum permitted length.",
+        "Add a third parameter for a minimum permitted length.",
         "Which case caught the off-by-one bug?"),
     lesson("imports", "Importing a library",
         "Import and use a standard Python library to solve one part of a problem.",
         "import math\nprint(math.ceil(17 / 5))",
-        "Why would floor give the wrong number of batches for 17 items?",
+        "17 items go into batches of five. Why do you need to round 17 / 5 up?",
         "17 divided by 5 is 3.4. Four batches are needed, so use ceil.",
         "Import math. Complete batch_count to return the number of batches needed for items with capacity size. Return -1 for a negative item count or a non-positive size.",
         "def batch_count(items, size):\n    return 0",
@@ -322,7 +281,7 @@ LESSONS = [
         """,
         [("Typical", "batch_count(17, 5)"), ("Exact", "batch_count(15, 5)"), ("Empty", "batch_count(0, 5)"),
          ("Invalid size", "batch_count(4, 0)"), ("Invalid count", "batch_count(-1, 5)")],
-        "Import math above the function. Guard against division by zero first.",
+        "Import math above the function. math.ceil rounds a number up to the next whole number, including the same number if it is already whole. Test size before dividing.",
         "Batch a folder of documents before sending them through a small local model.",
         "Calculate the length of the final batch as well.",
         "What does the math prefix tell you about ceil?"),
@@ -343,7 +302,7 @@ LESSONS = [
         [("Typical", "parse_quantity(' 14 ')"), ("Negative", "parse_quantity('-4')"),
          ("Blank", "parse_quantity('')"), ("Invalid format", "parse_quantity('nine')"),
          ("Missing", "parse_quantity(None)")],
-        "Invalid strings raise ValueError and None raises TypeError. Catch only the expected exceptions.",
+        "Invalid strings raise ValueError and None, Python’s missing-value marker, raises TypeError here. Write except (ValueError, TypeError): to handle both in the same block.",
         "Keep an application running when an optional field has unexpected data.",
         "Return a separate flag that tells you whether parsing succeeded.",
         "Why should you catch particular exceptions instead of catching everything?"),
@@ -357,13 +316,13 @@ LESSONS = [
         """
         def build_prompt(question):
             clean = question.strip()
-            if not clean:
+            if clean == "":
                 return ""
             return "Use the catalogue only." + "\\nQuestion: " + clean
         """,
         [("Typical", "build_prompt(' Where is chess club? ')"), ("One word", "build_prompt('When?')"),
          ("Blank", "build_prompt('   ')")],
-        "Put a newline between the fixed instruction and the cleaned input.",
+        "Put a newline between the fixed instruction and the cleaned input. The example writes a newline as a backslash followed by n.",
         "Keep the prompt-building function separate from the model request.",
         "Add a source passage as a third separate field or line.",
         "Why should permission checks stay in Python even when the prompt tells a model what to do?"),
@@ -378,7 +337,7 @@ LESSONS = [
         def safe_category(result):
             category = result.get("category")
             score = result.get("score")
-            if category in ["art", "music", "sport"] and type(score) is int and 80 <= score <= 100:
+            if category in ["art", "music", "sport"] and type(score) == int and score >= 80 and score <= 100:
                 return category
             return "review"
         """,
@@ -387,7 +346,7 @@ LESSONS = [
          ("Low confidence", "safe_category({'category': 'sport', 'score': 79})"),
          ("Unexpected label", "safe_category({'category': 'electronics', 'score': 98})"),
          ("Invalid or missing", "safe_category({'category': 'music', 'score': '98'})"), ("Missing", "safe_category({})")],
-        "Check membership and the score type before comparing the number.",
+        "category in the allowed list checks membership. type(score) == int checks for a whole-number value. Use score >= 80 and score <= 100 after checking the type.",
         "Use this function to route incoming model answers to a category or to a human.",
         "Return a reason explaining each review outcome.",
         "What other checks would you need if this model result triggered an action?"),
@@ -397,31 +356,34 @@ LESSONS = [
         def recorded(prompt):
             return "Practice reply"
 
-        print(recorded("Explain photosynthesis"))
+        def ask(question, send):
+            return send(question)
+
+        print(ask("Explain photosynthesis", recorded))
         ''',
-        "Where could you replace the recorded function with a real model call?",
-        "Pass a different function into the application. The rest of the application can keep the same interface.",
+        "Why is recorded written without parentheses in the last line?",
+        "We give ask the function itself. Inside ask, send(question) calls the supplied function. A function that contacts a model can take the place of recorded.",
         "Complete ask_model(question, send). Strip the question. Return Ask a question for blank input without calling send. Otherwise call send once with the stripped question. Return its non-blank, trimmed reply, or Model unavailable if it returns blank, returns None, or raises ValueError.",
         "def ask_model(question, send):\n    return send(question)",
         """
         def ask_model(question, send):
             clean = question.strip()
-            if not clean:
+            if clean == "":
                 return "Ask a question"
             try:
                 reply = send(clean)
             except ValueError:
                 return "Model unavailable"
-            if not isinstance(reply, str) or not reply.strip():
+            if type(reply) != str or reply.strip() == "":
                 return "Model unavailable"
             return reply.strip()
         """,
-        [("Typical", "ask_model('  Hello ', lambda question: ' Reply: ' + question + ' ')"),
-         ("Blank input", "ask_model(' ', lambda question: 1 / 0)"),
-         ("Empty reply", "ask_model('Hello', lambda question: '')"),
-         ("Missing reply", "ask_model('Hello', lambda question: None)"),
-         ("Unavailable", "ask_model('Hello', lambda question: int('unavailable'))")],
-        "Check for blank input before calling send. Handle the expected failure, then check the reply.",
+        [("Typical", "ask_model('  Hello ', recorded)", 'def recorded(question):\n    return " Reply: " + question + " "'),
+         ("Blank input", "ask_model(' ', recorded)", 'def recorded(question):\n    raise AssertionError("Should not be called")'),
+         ("Empty reply", "ask_model('Hello', recorded)", 'def recorded(question):\n    return ""'),
+         ("Missing reply", "ask_model('Hello', recorded)", 'def recorded(question):\n    return None'),
+         ("Unavailable", "ask_model('Hello', recorded)", 'def recorded(question):\n    return int("unavailable")')],
+        "Check for blank input before calling send. Use try and except ValueError around the call. Check type(reply) == str before using strip().",
         "Run the downloadable Ollama example in desktop Python and compare its recorded and live outputs.",
         "Save one recorded reply as a repeatable test for your application.",
         "Why can the browser test your logic without asking a live model?"),
@@ -439,12 +401,27 @@ LESSONS = [
         "def should_query(question, matches):\n    return True",
         """
         def should_query(question, matches):
-            return isinstance(question, str) and bool(question.strip()) and isinstance(matches, list) and bool(matches)
+            return type(question) == str and question.strip() != "" and type(matches) == list and matches != []
         """,
         [("Typical", "should_query('What clubs?', ['Robotics'])"), ("No matches", "should_query('What clubs?', [])"),
          ("Blank", "should_query('  ', ['Art'])"), ("Invalid", "should_query(None, None)")],
-        "Use isinstance before accessing values. Use bool to ensure the result is a Boolean.",
+        "Check types before applying operations. Compare the stripped question with an empty string and the matches with an empty list.",
         "Submit readable Python, a short description, a sample run, and tests for a typical input, a boundary, and a failure. Explain what the model does and what your Python checks.",
         "Compare two local models on the same inputs, or add a teacher-approved second model for a distinct task.",
         "Which check prevents your most serious failure? Show the evidence from a test."),
 ]
+
+
+TEACHING_NOTES = {
+    "variables": "An equals sign assigns a value to a name. When the same name appears on both sides, Python works out the right side first and then stores the result.",
+    "data-types": "Python calls a whole number int, a decimal number float, text str, and a true-or-false value bool. The built-in type tool reports the type of a value.",
+    "selection": "A colon introduces a branch and an indent shows which lines belong to it. Add elif between if and else to try a second condition when the first is false.",
+    "lists": "Square brackets enclose a list. A number inside brackets after the list name selects an item. A colon inside those brackets makes a slice, such as inventory[:2] for the first two items.",
+    "dictionaries": "A dictionary uses braces and holds key-value pairs. In the example, label is a key and music is its value. The get method can supply a default if a key is absent.",
+    "functions": "The def line names a function. Its indented body runs only when the function is called with parentheses. In the task, return sends text back to the caller so another part of the program can use it.",
+    "parameters-and-tests": "Parameters are names for the inputs on a def line. Arguments are the actual values in a call. In fits('hello', 5), the first argument becomes text and the second becomes limit.",
+    "imports": "A library groups reusable code. import math makes the math library available. The dot in math.ceil selects the function named ceil from that library, and / divides.",
+    "errors": "int attempts to convert input to a whole number. try runs code that might raise an error. except catches a named kind of error and gives the program another path.",
+    "model-responses": "Check the type before comparing a score. type(score) == int is true only for an integer. Checking category in a list tests whether the category is present.",
+    "independent-project": "In the downloadable example, start by changing the catalogue and testing guide(). Treat the Ollama request and command-line setup as supplied code while you practise your own checks.",
+}

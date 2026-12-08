@@ -26,34 +26,35 @@ for number in range(3):
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
 </div>
+
 <h2>Predict the output</h2>
 <p>How many lines print? Is the stop value 3 included in range(3)?</p>
 <details><summary>Check the prediction</summary><p>Three lines print. range(3) supplies 0, 1 and 2. The stop value is excluded.</p></details>
 <h2>Guided task</h2>
-<p>Return a list of labels starting at Draft 1 and ending at Draft n. Return an empty list when n is zero or negative.</p>
+<p>Use a for loop to print the draft numbers from 1 to draft_count, one per line. If the count is zero, print nothing. If the count is negative, print Invalid count.</p>
+<p><strong>Example input.</strong> Run code supplies this example. Check my code also tries the other cases.</p><pre class="sample-input"><code>draft_count = 3</code></pre>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
-def draft_labels(n):
-    labels = []
-    return labels
+for number in range(draft_count):
+    print(number)
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="count-controlled-loops" data-example="draft_labels(3)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="count-controlled-loops">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Use range(1, n + 1). Convert the number to text with str().</p></details>
+<details><summary>Show a hint</summary><p>Use range(1, draft_count + 1). With two values, range starts at the first and stops just before the second. Indent the print line under for.</p></details>
 
 <h2>Apply it to your project</h2>
-<p>Give each draft in a batch a visible label.</p>
+<p>Give each draft in a batch its own number.</p>
 
 <h2>Optional extension</h2>
-<p>Try adding the batch name to every label.</p>
+<p>Change the program so it starts numbering at 10 instead of 1.</p>
 <h2>Reflection</h2>
-<p>Why do you need n + 1 in this range?</p>
+<p>Why do you need draft_count + 1 in this range?</p>
 <nav aria-label="Continue to the next lesson"><a href="condition-controlled-loops.html">Next lesson · Condition-controlled loops</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
-<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js"></script>
+<script defer src="../assets/vendor/codemirror.js"></script><script defer src="../assets/vendor/python.js"></script><script defer src="../assets/practice.js?v=progression-1"></script>
 </body>
 </html>
