@@ -35,21 +35,23 @@ LESSONS = [
         "score = 0\nprint(score)",
         "If you insert score += 3 before print, what changes?",
         "The program prints 3. The update reads the old score and adds 3.",
-        "Complete requests_left(total, used). Return the remaining requests, or 0 if used exceeds total. Return -1 if either input is negative.",
-        "def requests_left(total, used):\n    remaining = total\n    return remaining",
+        "A demo application starts with 8 requests left. Print that starting value. Then use 3 requests by subtracting 3 from requests_left, and print the new value. The output should be 8 and then 5, on separate lines.",
         """
-        def requests_left(total, used):
-            if total < 0 or used < 0:
-                return -1
-            remaining = total - used
-            return max(0, remaining)
+        requests_left = 8
+        print(requests_left)
+        # Update requests_left below, then print it again.
         """,
-        [("Typical", "requests_left(8, 3)"), ("Boundary", "requests_left(4, 4)"),
-         ("Over limit", "requests_left(4, 7)"), ("Invalid", "requests_left(4, -1)")],
-        "Use subtraction. The max function can stop the result going below zero.",
-        "Track how many messages are left in a local-model session.",
-        "Also display the starting budget beside the remaining budget.",
-        "How does changing a variable differ from printing it?",
+        """
+        requests_left = 8
+        print(requests_left)
+        requests_left = requests_left - 3
+        print(requests_left)
+        """,
+        [("Before and after", None)],
+        "Write requests_left = requests_left - 3. Python reads the current value on the right, subtracts 3, and stores the result back in the same variable.",
+        "Choose a value your application needs to remember, such as how many messages it has received. Give it a starting value, print it, then change it and print it again.",
+        "After your code passes, change the starting value to 3 and use Run code again. Predict the new output, then compare it with what the program prints.",
+        "What would happen if you wrote requests_left = 3 instead of requests_left = requests_left - 3?",
         image=("variables", "Set score to 0, then print score.")),
     lesson("data-types", "Data types",
         "Recognise integers, decimals, strings and Boolean values.",

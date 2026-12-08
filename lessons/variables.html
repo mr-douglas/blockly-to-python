@@ -30,27 +30,27 @@ print(score)
 <p>If you insert score += 3 before print, what changes?</p>
 <details><summary>Check the prediction</summary><p>The program prints 3. The update reads the old score and adds 3.</p></details>
 <h2>Guided task</h2>
-<p>Complete requests_left(total, used). Return the remaining requests, or 0 if used exceeds total. Return -1 if either input is negative.</p>
+<p>A demo application starts with 8 requests left. Print that starting value. Then use 3 requests by subtracting 3 from requests_left, and print the new value. The output should be 8 and then 5, on separate lines.</p>
 <section class="panel"><div class="practice-controls">
 <label for="task">Your Python code</label>
 <textarea id="task" spellcheck="false" autocapitalize="off" autocomplete="off">
-def requests_left(total, used):
-    remaining = total
-    return remaining
+requests_left = 8
+print(requests_left)
+# Update requests_left below, then print it again.
 </textarea>
-<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="variables" data-example="requests_left(8, 3)">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
+<div class="practice-actions"><button type="button" data-action="run">Run code</button><button type="button" data-action="check" data-check="variables">Check my code</button><button type="button" data-action="reset">Reset code</button></div>
 <p><strong>Output</strong></p>
 <pre class="output" role="status" aria-live="polite">Run the code to see what it does.</pre>
 </div></section>
-<details><summary>Show a hint</summary><p>Use subtraction. The max function can stop the result going below zero.</p></details>
+<details><summary>Show a hint</summary><p>Write requests_left = requests_left - 3. Python reads the current value on the right, subtracts 3, and stores the result back in the same variable.</p></details>
 
 <h2>Apply it to your project</h2>
-<p>Track how many messages are left in a local-model session.</p>
+<p>Choose a value your application needs to remember, such as how many messages it has received. Give it a starting value, print it, then change it and print it again.</p>
 
 <h2>Optional extension</h2>
-<p>Also display the starting budget beside the remaining budget.</p>
+<p>After your code passes, change the starting value to 3 and use Run code again. Predict the new output, then compare it with what the program prints.</p>
 <h2>Reflection</h2>
-<p>How does changing a variable differ from printing it?</p>
+<p>What would happen if you wrote requests_left = 3 instead of requests_left = requests_left - 3?</p>
 <nav aria-label="Continue to the next lesson"><a href="data-types.html">Next lesson · Data types</a></nav>
 </main>
 <footer><div class="wrap"><a href="../index.html">Course contents</a> · <a href="https://github.com/mr-douglas/blockly-to-python">Source</a></div></footer>
